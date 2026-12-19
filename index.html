@@ -363,8 +363,11 @@
         attempts: 0,
         correct: 0,
         streak: 0,
-        solvedIds: []
+        solvedIds: [],
+        missedChallenges: {},
+        dailyBonusDate: null
       },
+      completedLessonIds: [],
       lessons: [
         {
           id: 'l1',
@@ -432,6 +435,140 @@
             { text: 'Ancorar bem antes de iniciar a espiral a 45 graus', done: false },
             { text: 'Agendar inspeção de marcas no diário em 21 dias', done: false }
           ]
+        },
+        {
+          id: 'l6',
+          title: 'Calendário Sazonal de Cultivo em São Paulo',
+          level: 'Iniciante',
+          type: 'Geral',
+          duration: '12 min',
+          summary: 'No hemisfério sul as estações se invertem em relação aos manuais do Japão e da Europa. Aprenda o que fazer em cada época do ano em São Paulo.',
+          steps: [
+            { text: 'Primavera (set–nov): transplantes, poda estrutural e início da adubação', done: false },
+            { text: 'Verão (dez–fev): crescimento forte, rega frequente e pinçamentos de manutenção', done: false },
+            { text: 'Outono (mar–mai): adubação de reserva para fortalecer raízes e gemas', done: false },
+            { text: 'Inverno (jun–ago): repouso das caducifólias, poda de estrutura e aramação', done: false },
+            { text: 'Anotar no diário as datas reais de brotação das suas árvores a cada ano', done: false }
+          ]
+        },
+        {
+          id: 'l7',
+          title: 'Diagnóstico de Pragas e Doenças',
+          level: 'Iniciante',
+          type: 'Geral',
+          duration: '10 min',
+          summary: 'Inspeção semanal simples para identificar cochonilhas, pulgões e fungos antes que virem problema sério.',
+          steps: [
+            { text: 'Inspecionar o verso das folhas e as axilas dos galhos uma vez por semana', done: false },
+            { text: 'Cochonilha: remover com cotonete e álcool 70% ou óleo mineral diluído', done: false },
+            { text: 'Pulgões: jato de água e, se persistirem, óleo de neem no fim da tarde', done: false },
+            { text: 'Manchas e pó branco (oídio): melhorar ventilação e retirar folhas afetadas', done: false },
+            { text: 'Isolar a árvore doente das demais até a recuperação completa', done: false }
+          ]
+        },
+        {
+          id: 'l8',
+          title: 'Transplante e Poda de Raízes',
+          level: 'Intermediário',
+          type: 'Geral',
+          duration: '20 min',
+          summary: 'O transplante renova o substrato e mantém o sistema radicular compacto e eficiente. Técnica e época certas fazem a diferença.',
+          steps: [
+            { text: 'Transplantar no início da primavera, antes da brotação forte', done: false },
+            { text: 'Desembaraçar as raízes com hashi e podar cerca de 1/3 do volume', done: false },
+            { text: 'Remover raízes grossas que giram e manter as raízes finas alimentadoras', done: false },
+            { text: 'Fixar a árvore ao vaso com arame para não balançar', done: false },
+            { text: 'Regar abundantemente e manter em sombra filtrada por 2 a 3 semanas', done: false }
+          ]
+        },
+        {
+          id: 'l9',
+          title: 'Leitura e Correção de Nebari',
+          level: 'Intermediário',
+          type: 'Geral',
+          duration: '15 min',
+          summary: 'O nebari é a base que transmite idade e estabilidade. Aprenda a avaliar e corrigir raízes superficiais.',
+          steps: [
+            { text: 'Escovar a base e expor as raízes superficiais para avaliação', done: false },
+            { text: 'Identificar raízes que cruzam, sobem ou nascem de um lado só', done: false },
+            { text: 'Podar raízes defeituosas aos poucos, sem remover tudo de uma vez', done: false },
+            { text: 'Cobrir com musgo esfagno picado para estimular raízes novas na base', done: false }
+          ]
+        },
+        {
+          id: 'l10',
+          title: 'Escolha de Vaso e Exposição',
+          level: 'Intermediário',
+          type: 'Geral',
+          duration: '12 min',
+          summary: 'O vaso completa a composição: formato, tamanho e cor devem servir ao estilo e à espécie da árvore.',
+          steps: [
+            { text: 'Vaso com cerca de 2/3 da altura da árvore (sem contar o vaso)', done: false },
+            { text: 'Coníferas e estilos formais: vasos retangulares ou ovais sem esmalte', done: false },
+            { text: 'Caducifólias e tropicais floríferas: esmaltes suaves são bem-vindos', done: false },
+            { text: 'Posicionar a árvore levemente fora do centro, respeitando o fluxo', done: false },
+            { text: 'Definir a frente (shomen) antes de fixar a árvore no vaso', done: false }
+          ]
+        },
+        {
+          id: 'l11',
+          title: 'Desfolha Parcial em Caducifólias',
+          level: 'Avançado',
+          type: 'Caducifólias',
+          duration: '18 min',
+          summary: 'Remover parte das folhas no verão força uma segunda brotação com folhas menores e ramificação mais fina.',
+          steps: [
+            { text: 'Aplicar só em árvores saudáveis e bem adubadas, no fim da primavera', done: false },
+            { text: 'Cortar a lâmina da folha mantendo o pecíolo (cabinho) preso ao galho', done: false },
+            { text: 'Desfolhar mais a parte forte (topo) e menos a parte fraca (base)', done: false },
+            { text: 'Suspender a adubação até a nova brotação se firmar', done: false },
+            { text: 'Proteger do sol forte nos primeiros dias após a desfolha', done: false }
+          ]
+        },
+        {
+          id: 'l12',
+          title: 'Enxertia de Aproximação',
+          level: 'Avançado',
+          type: 'Coníferas',
+          duration: '25 min',
+          summary: 'Técnica para trocar a folhagem de um junípero comum pela de um shimpaku, ou adicionar um galho onde falta.',
+          steps: [
+            { text: 'Escolher um ramo doador saudável ainda preso à planta-mãe', done: false },
+            { text: 'Fazer cortes correspondentes expondo o câmbio dos dois lados', done: false },
+            { text: 'Unir os cortes com contato firme e fixar com fita de enxertia', done: false },
+            { text: 'Aguardar de 1 a 2 anos até a fusão completa dos tecidos', done: false },
+            { text: 'Cortar o ramo doador aos poucos, em etapas, após a fusão', done: false }
+          ]
+        },
+        {
+          id: 'l13',
+          title: 'Shohin de Junípero Shimpaku para Concurso',
+          level: 'Especialista',
+          type: 'Coníferas',
+          duration: '30 min',
+          summary: 'Preparo de um shohin (até 20 cm) de shimpaku para exposição amadora: compactação, madeira morta refinada e apresentação.',
+          steps: [
+            { text: 'Compactar a copa com pinçamentos e aramação fina ao longo do ano', done: false },
+            { text: 'Refinar jin e shari com escova de latão e calda sulfocálcica diluída', done: false },
+            { text: 'Planejar o calendário: última poda forte pelo menos 6 meses antes', done: false },
+            { text: 'Escolher vaso de exposição proporcional e mesa (dai) discreta', done: false },
+            { text: 'Na semana do concurso: limpar vaso, renovar musgo e revisar arames', done: false }
+          ]
+        },
+        {
+          id: 'l14',
+          title: 'Movimento de Tronco e Aramação Avançada',
+          level: 'Especialista',
+          type: 'Coníferas',
+          duration: '28 min',
+          summary: 'Dobras fortes de tronco com proteção de ráfia e alavancas, sem romper a veia viva da árvore.',
+          steps: [
+            { text: 'Mapear a veia viva (linha de seiva) antes de qualquer dobra', done: false },
+            { text: 'Envolver o trecho com ráfia úmida para proteger a casca', done: false },
+            { text: 'Aplicar arame grosso ou barra de reforço no lado externo da curva', done: false },
+            { text: 'Dobrar devagar, em etapas, ouvindo a madeira ceder sem estalar', done: false },
+            { text: 'Fixar com tirantes e revisar em 3 a 6 meses antes de soltar', done: false }
+          ]
         }
       ],
       wateringWizard: {
@@ -440,6 +577,80 @@
         substrate: null,
         weather: null
       }
+    };
+
+    /* Quiz de fim de aula (2–3 perguntas por aula; anexado às aulas em loadState) */
+    const LESSON_QUIZZES = {
+      l1: [
+        { question: 'O que define a melhor frente da árvore?', options: ['O nebari e o movimento do tronco', 'O galho mais alto', 'A cor do vaso'], correctIndex: 0, explanation: 'A frente mostra o nebari mais largo e o movimento natural do tronco.' },
+        { question: 'Onde fica o primeiro galho (sashi-eda)?', options: ['Na base do tronco', 'Cerca de 1/3 da altura', 'Junto ao ápice'], correctIndex: 1, explanation: 'O sashi-eda em torno de 1/3 da altura ancora a triangulação.' },
+        { question: 'Quais galhos saem primeiro na estruturação?', options: ['Os que crescem para baixo ou para dentro', 'Todos os horizontais', 'Os galhos traseiros'], correctIndex: 0, explanation: 'Galhos para baixo ou para dentro quebram a leitura dos patamares.' }
+      ],
+      l2: [
+        { question: 'Quando reduzir as velas fortes do pinheiro negro?', options: ['Antes que as agulhas se abram', 'No meio do inverno', 'Depois da queda das agulhas'], correctIndex: 0, explanation: 'O mekiri é feito com as velas ainda fechadas, na primavera.' },
+        { question: 'E a adubação durante o corte de velas?', options: ['Fica suspensa', 'Deve dobrar', 'Só adubação foliar'], correctIndex: 0, explanation: 'Suspender o adubo evita brotação fraca e desequilibrada.' },
+        { question: 'Qual o objetivo de equilibrar as velas?', options: ['Igualar vigor entre topo e base e gerar brotação traseira', 'Engrossar o tronco', 'Estimular flores'], correctIndex: 0, explanation: 'Velas fracas ficam, fortes são reduzidas: a energia se redistribui.' }
+      ],
+      l3: [
+        { question: 'Antes de descascar um shari, o que mapear?', options: ['A linha viva de seiva', 'A cor do vaso', 'O vento predominante'], correctIndex: 0, explanation: 'Cortar a veia viva mata o trecho acima do corte.' },
+        { question: 'Como preservar a madeira morta?', options: ['Calda sulfocálcica diluída', 'Óleo de cozinha', 'Verniz comum'], correctIndex: 0, explanation: 'A calda sulfocálcica protege e clareia a madeira morta.' },
+        { question: 'O que é um jin?', options: ['Um galho morto descascado', 'Uma raiz aérea', 'Um tipo de vaso'], correctIndex: 0, explanation: 'Jin é madeira morta em galho; shari é a faixa no tronco.' }
+      ],
+      l4: [
+        { question: 'Por que peneirar o substrato?', options: ['Remover o pó fino que compacta e sufoca raízes', 'Deixar o vaso mais bonito', 'Secar o substrato'], correctIndex: 0, explanation: 'O pó fino fecha os poros e prejudica drenagem e oxigenação.' },
+        { question: 'Qual mistura é clássica e drenante?', options: ['Akadama, pedra-pomes e kiryuzuna', 'Areia de praia e terra comum', 'Apenas casca de pinus'], correctIndex: 0, explanation: 'A tríade clássica equilibra drenagem, retenção e aeração.' },
+        { question: 'Em vasos pequenos (shohin), a granulometria deve ser:', options: ['Mais fina', 'Mais grossa', 'Tanto faz'], correctIndex: 0, explanation: 'Grãos menores ocupam melhor vasos pequenos e retêm umidade.' }
+      ],
+      l5: [
+        { question: 'Qual a espessura ideal do arame?', options: ['Cerca de 1/3 da espessura do galho', 'Igual à do galho', 'O dobro do galho'], correctIndex: 0, explanation: 'Arame com 1/3 da espessura segura sem esmagar a casca.' },
+        { question: 'Em que ângulo vai a espiral?', options: ['45 graus', '90 graus', '10 graus'], correctIndex: 0, explanation: 'A espiral a 45° distribui a força ao longo do galho.' },
+        { question: 'Como evitar marcas do arame?', options: ['Inspecionar semanalmente e remover antes de enterrar', 'Nunca inspecionar', 'Esperar um ano'], correctIndex: 0, explanation: 'Em espécies rápidas o arame marca em poucas semanas.' }
+      ],
+      l6: [
+        { question: 'Quando transplantar em São Paulo?', options: ['No início da primavera (set–out)', 'No pleno inverno', 'No meio do verão'], correctIndex: 0, explanation: 'A primavera do hemisfério sul é a janela clássica de transplante.' },
+        { question: 'No inverno, caducifólias estão em:', options: ['Repouso: poda estrutural e aramação', 'Plena brotação: desfolha', 'Fase de adubação forte'], correctIndex: 0, explanation: 'Sem folhas, a estrutura fica visível e a poda é segura.' },
+        { question: 'Qual o papel do outono?', options: ['Adubação de reserva para raízes e gemas', 'Parar de regar', 'Transplantar tudo'], correctIndex: 0, explanation: 'A reserva de outono sustenta a brotação da primavera.' }
+      ],
+      l7: [
+        { question: 'Como tratar cochonilha no início?', options: ['Cotonete com álcool 70% ou óleo mineral', 'Arrancar o galho', 'Regar o dobro'], correctIndex: 0, explanation: 'A remoção manual funciona bem em infestações iniciais.' },
+        { question: 'Árvore doente deve:', options: ['Ser isolada das demais', 'Ficar junto às saudáveis', 'Ser ignorada'], correctIndex: 0, explanation: 'O isolamento evita que a praga se espalhe pela coleção.' },
+        { question: 'Onde inspecionar semanalmente?', options: ['Verso das folhas e axilas dos galhos', 'Só a superfície do substrato', 'Apenas o vaso'], correctIndex: 0, explanation: 'Pragas se escondem no verso das folhas e nas axilas.' }
+      ],
+      l8: [
+        { question: 'Quanto podar das raízes no transplante?', options: ['Cerca de 1/3 do volume', 'Todas as raízes finas', 'Nada, só trocar o vaso'], correctIndex: 0, explanation: 'Reduzir 1/3 renova o sistema sem enfraquecer a árvore.' },
+        { question: 'Após o transplante, a árvore fica:', options: ['Em sombra filtrada por 2 a 3 semanas', 'Em sol pleno imediato', 'Sem rega por um mês'], correctIndex: 0, explanation: 'A sombra reduz a transpiração enquanto as raízes se refazem.' },
+        { question: 'Por que fixar a árvore com arame ao vaso?', options: ['Para não balançar e quebrar raízes novas', 'Para enfeitar', 'Para o vaso não cair'], correctIndex: 0, explanation: 'Raízes novas são frágeis; qualquer balanço as rompe.' }
+      ],
+      l9: [
+        { question: 'Um bom nebari tem:', options: ['Raízes radiais e bem distribuídas', 'Uma única raiz grossa', 'Raízes apontando para cima'], correctIndex: 0, explanation: 'Raízes em todas as direções transmitem idade e estabilidade.' },
+        { question: 'Como corrigir um nebari defeituoso?', options: ['Aos poucos, sem remover tudo de uma vez', 'Arrancando todas as raízes ruins', 'Ignorando o problema'], correctIndex: 0, explanation: 'Correções graduais mantêm a árvore vigorosa.' },
+        { question: 'Musgo esfagno picado na base serve para:', options: ['Estimular raízes novas na base', 'Matar raízes velhas', 'Apenas decorar'], correctIndex: 0, explanation: 'Umidade constante na base incentiva emissão de raízes.' }
+      ],
+      l10: [
+        { question: 'Qual o tamanho clássico do vaso?', options: ['Cerca de 2/3 da altura da árvore', 'O dobro da árvore', 'O menor possível'], correctIndex: 0, explanation: 'A proporção de 2/3 equilibra árvore e vaso na composição.' },
+        { question: 'Para uma conífera formal, o vaso clássico é:', options: ['Retangular raso sem esmalte', 'Redondo esmaltado vivo', 'Alto e estreito'], correctIndex: 0, explanation: 'Vasos sóbrios sem esmalte combinam com coníferas e formalidade.' },
+        { question: 'Onde posicionar a árvore no vaso?', options: ['Levemente fora do centro, respeitando o fluxo', 'Colada na borda', 'Exatamente no meio sempre'], correctIndex: 0, explanation: 'A posição deslocada dá direção e espaço ao movimento.' }
+      ],
+      l11: [
+        { question: 'Na desfolha parcial, o que manter?', options: ['O pecíolo preso ao galho', 'A folha inteira', 'Nada, arrancar tudo'], correctIndex: 0, explanation: 'O pecíolo protege a gema que vai gerar a folha nova.' },
+        { question: 'Onde desfolhar mais?', options: ['Na parte forte (topo)', 'Na parte fraca (base)', 'Igual em toda a copa'], correctIndex: 0, explanation: 'Frear o topo equilibra o vigor com a base.' },
+        { question: 'E a adubação após a desfolha?', options: ['Suspensa até a brotação se firmar', 'Dobrada', 'Foliar diária'], correctIndex: 0, explanation: 'Adubar cedo demais gera folhas grandes de novo.' }
+      ],
+      l12: [
+        { question: 'Na enxertia, o contato essencial é entre:', options: ['Câmbio e câmbio', 'Casca e casca', 'Folha e folha'], correctIndex: 0, explanation: 'É o câmbio que gera o tecido de fusão do enxerto.' },
+        { question: 'Quanto tempo leva a fusão?', options: ['De 1 a 2 anos', 'Uma semana', 'Dez anos'], correctIndex: 0, explanation: 'A fusão completa de coníferas é lenta e pede paciência.' },
+        { question: 'Como cortar o ramo doador depois?', options: ['Aos poucos, em etapas', 'De uma vez no início', 'Nunca cortar'], correctIndex: 0, explanation: 'O corte gradual transfere a função sem choque.' }
+      ],
+      l13: [
+        { question: 'Um shohin tem no máximo:', options: ['Cerca de 20 cm de altura', 'Um metro', 'Sem limite'], correctIndex: 0, explanation: 'Shohin é a categoria de bonsai até cerca de 20 cm.' },
+        { question: 'A última poda forte antes do concurso deve ser:', options: ['Pelo menos 6 meses antes', 'Na véspera', 'No dia da exposição'], correctIndex: 0, explanation: 'A copa precisa de meses para se fechar e amadurecer.' },
+        { question: 'Na semana do concurso, o preparo é:', options: ['Limpar vaso, renovar musgo e revisar arames', 'Transplantar a árvore', 'Fazer aramação forte'], correctIndex: 0, explanation: 'Só acabamento leve: nada que estresse a árvore.' }
+      ],
+      l14: [
+        { question: 'Antes de uma dobra forte, deve-se:', options: ['Mapear a veia viva e proteger com ráfia', 'Dobrar rápido de uma vez', 'Molhar as folhas'], correctIndex: 0, explanation: 'A ráfia protege a casca e a veia viva não pode romper.' },
+        { question: 'Como executar a dobra?', options: ['Devagar, em etapas', 'De uma vez com força', 'Com golpes de martelo'], correctIndex: 0, explanation: 'A madeira cede aos poucos; força brusca estala e mata.' },
+        { question: 'Quando revisar a dobra?', options: ['Em 3 a 6 meses', 'Nunca', 'Após 5 anos'], correctIndex: 0, explanation: 'A revisão confirma se a posição se fixou sem dano.' }
+      ]
     };
 
     let state = loadState();
@@ -451,10 +662,31 @@
       showBeforeAfter: false, // false = podado (depois), true = original (antes)
       isCorrect: false
     };
+    // Estado volátil do quiz de fim de aula
+    let lessonQuizUI = { lessonId: null, answers: {}, verified: false };
+    // Ordem de exibição dos desafios (revisão primeiro, depois desafio do dia); estável durante o feedback
+    let challengeOrderIds = null;
 
     /* ===========================
        1.1 BANCO DE 6 DESAFIOS VISUAIS ("QUAL GALHO SAI?")
        =========================== */
+    /* Helpers visuais dos desafios (mesmo mecanismo: fundo creme, pinos A/B/C, branch-pruned) */
+    function pinSVG(opt, cx, cy, lx, ly) {
+      return `<g class="pin-group" onclick="selectChallengeOption('${opt}')"><line x1="${lx}" y1="${ly}" x2="${cx}" y2="${cy}" stroke="#142921" stroke-width="2"/><circle class="pin-bg" cx="${cx}" cy="${cy}" r="15" fill="${getPinColor(opt)}"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">${opt}</text></g>`;
+    }
+    function padSVG(cx, cy, rx, ry, fill) {
+      return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
+    }
+    function branchSVG(dimClass, d, color, w, pads) {
+      return `<g class="branch-anim ${dimClass}"><path d="${d}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" fill="none"/>${pads}</g>`;
+    }
+    function potSVG(cx, color, rim) {
+      return `<ellipse cx="${cx}" cy="244" rx="82" ry="7" fill="#D9CFC1"/><path d="M${cx - 72} 226 L${cx + 72} 226 L${cx + 64} 244 L${cx - 64} 244 Z" fill="${color}"/><rect x="${cx - 76}" y="222" width="152" height="5" rx="2" fill="${rim}"/><path d="M${cx - 64} 222 Q${cx} 208 ${cx + 64} 222 Z" fill="#5A6E40"/>`;
+    }
+    function seqPanelSVG(x, icons) {
+      return `<rect x="${x}" y="66" width="100" height="128" rx="12" fill="#FFF9EE" stroke="#D9CFC1" stroke-width="2"/>${icons.map((ic, i) => `<text x="${x + 50}" y="${102 + i * 40}" text-anchor="middle" font-size="26">${ic}</text>`).join('')}`;
+    }
+
     const CHALLENGES = [
       {
         id: 'q1',
@@ -840,6 +1072,436 @@
             </svg>
           `;
         }
+      },
+      {
+        id: 'q7',
+        code: 'DESAFIO #07',
+        level: 'Básico',
+        species: 'Jabuticabeira',
+        title: 'Identifique o erro',
+        objective: 'Objetivo: encontrar o galho que aponta para você (mae-eda).',
+        correctOption: 'B',
+        xp: 50,
+        successExplanation: 'Isso! O galho B cresce em direção ao observador e esconde o tronco, quebrando a profundidade. Galhos frontais (mae-eda) devem sair ou ser reposicionados para o lado.',
+        errorHints: {
+          A: 'O galho A forma o primeiro patamar direito e está bem posicionado.',
+          C: 'O galho C equilibra o lado esquerdo e sustenta o ritmo da copa.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const dimA = !showOriginal && prunedBranch === 'A' ? 'branch-pruned' : '';
+          const dimB = !showOriginal && prunedBranch === 'B' ? 'branch-pruned' : '';
+          const dimC = !showOriginal && prunedBranch === 'C' ? 'branch-pruned' : '';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              ${potSVG(180, '#6E5847', '#7E6855')}
+              <path d="M180 222 C174 182, 186 140, 180 92 C176 66, 182 48, 180 36" stroke="#7A6A58" stroke-width="16" stroke-linecap="round" fill="none"/>
+              ${padSVG(180, 30, 46, 14, '#3E6B3A')}${padSVG(172, 26, 28, 8, '#557D50')}
+              ${branchSVG(dimC, 'M176 104 C140 100, 110 96, 86 92', '#7A6A58', 5.5, padSVG(84, 86, 32, 10, '#3E6B3A'))}
+              ${branchSVG(dimA, 'M184 150 C222 146, 254 144, 282 142', '#7A6A58', 6, padSVG(284, 136, 36, 10, '#3E6B3A'))}
+              ${branchSVG(dimB, 'M180 128 C182 146, 184 162, 186 176', '#7A6A58', 5, padSVG(188, 186, 30, 16, '#4E7D46') + padSVG(188, 180, 20, 9, '#67935A'))}
+              ${pinSVG('C', 66, 60, 96, 88)}
+              ${pinSVG('A', 302, 186, 268, 148)}
+              ${pinSVG('B', 238, 210, 198, 188)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q8',
+        code: 'DESAFIO #08',
+        level: 'Básico',
+        species: 'Junípero em cascata (kengai)',
+        title: 'Escolha o vaso',
+        objective: 'Objetivo: o vaso certo para uma cascata.',
+        correctOption: 'A',
+        xp: 50,
+        optionLabels: { A: 'Vaso alto e estreito', B: 'Vaso raso oval', C: 'Vaso retangular baixo' },
+        successExplanation: 'Perfeito! Na cascata (kengai) o tronco desce abaixo da borda do vaso, então o vaso precisa ser alto para dar espaço à queda e estabilidade ao conjunto.',
+        errorHints: {
+          B: 'O vaso raso oval não dá altura para a cascata descer nem estabilidade visual.',
+          C: 'O retangular baixo funciona para estilos eretos, mas a cascata pede altura.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const chosen = !showOriginal && prunedBranch === 'A';
+          const dimB = chosen ? 'branch-pruned' : '';
+          const dimC = chosen ? 'branch-pruned' : '';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              <path d="M96 92 C120 78, 150 74, 178 80" stroke="#6E4E3A" stroke-width="10" stroke-linecap="round" fill="none"/>
+              ${padSVG(96, 86, 34, 10, '#32523B')}${padSVG(178, 74, 30, 9, '#3B6146')}
+              <path d="M150 84 C170 110, 172 140, 162 172 C156 192, 146 206, 134 214" stroke="#6E4E3A" stroke-width="9" stroke-linecap="round" fill="none"/>
+              ${padSVG(132, 218, 26, 8, '#32523B')}
+              <g class="branch-anim">
+                <path d="M70 96 L112 96 L106 196 L76 196 Z" fill="#5A4B42"/>
+                <rect x="66" y="92" width="50" height="5" rx="2" fill="#6E5A4E"/>
+              </g>
+              <g class="branch-anim ${dimB}">
+                <path d="M150 196 L222 196 L216 210 L156 210 Z" fill="#4A5550"/>
+                <rect x="146" y="192" width="80" height="5" rx="2" fill="#5D6B64"/>
+              </g>
+              <g class="branch-anim ${dimC}">
+                <path d="M244 192 L330 192 L324 210 L250 210 Z" fill="#3D3834"/>
+                <rect x="240" y="188" width="94" height="5" rx="2" fill="#4E4842"/>
+              </g>
+              ${pinSVG('A', 91, 240, 91, 202)}
+              ${pinSVG('B', 186, 240, 186, 214)}
+              ${pinSVG('C', 287, 240, 287, 214)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q9',
+        code: 'DESAFIO #09',
+        level: 'Intermediário',
+        species: 'Transplante de Acer',
+        title: 'Sequência correta',
+        objective: 'Objetivo: a ordem certa do transplante.',
+        correctOption: 'A',
+        xp: 75,
+        optionLabels: { A: 'Podar raízes → substrato novo → regar', B: 'Regar → podar raízes → substrato novo', C: 'Substrato novo → regar → podar raízes' },
+        successExplanation: 'Correto! Primeiro poda-se o sistema radicular, depois a árvore é acomodada no substrato novo e só então regada abundantemente para assentar e eliminar bolsas de ar.',
+        errorHints: {
+          B: 'Regar antes da poda de raízes só encharca o substrato velho que será descartado.',
+          C: 'Podar raízes depois de plantar é impossível sem desmanchar o transplante.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const dimA = !showOriginal && prunedBranch === 'A' ? '' : '';
+          const dimB = !showOriginal && prunedBranch === 'A' ? 'branch-pruned' : '';
+          const dimC = !showOriginal && prunedBranch === 'A' ? 'branch-pruned' : '';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              <text x="180" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#142921">✂️ podar · 🪴 plantar · 💧 regar</text>
+              <g class="branch-anim ${dimA}">${seqPanelSVG(16, ['✂️', '🪴', '💧'])}</g>
+              <g class="branch-anim ${dimB}">${seqPanelSVG(130, ['💧', '✂️', '🪴'])}</g>
+              <g class="branch-anim ${dimC}">${seqPanelSVG(244, ['🪴', '💧', '✂️'])}</g>
+              ${pinSVG('A', 66, 232, 66, 198)}
+              ${pinSVG('B', 180, 232, 180, 198)}
+              ${pinSVG('C', 294, 232, 294, 198)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q10',
+        code: 'DESAFIO #10',
+        level: 'Intermediário',
+        species: 'Ficus Retusa',
+        title: 'Identifique o erro',
+        objective: 'Objetivo: onde o arame está machucando a casca?',
+        correctOption: 'C',
+        xp: 75,
+        successExplanation: 'Exato! No galho C o arame já está enterrado e estrangulando o crescimento — a casca incha dos dois lados. Deve ser removido e reaplicado mais frouxo, se ainda necessário.',
+        errorHints: {
+          A: 'No galho A o arame está firme, mas ainda sem marcar a casca.',
+          B: 'O galho B tem aramação correta, com espaçamento regular.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const dimA = !showOriginal && prunedBranch === 'A' ? 'branch-pruned' : '';
+          const dimB = !showOriginal && prunedBranch === 'B' ? 'branch-pruned' : '';
+          const dimC = !showOriginal && prunedBranch === 'C' ? 'branch-pruned' : '';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              ${potSVG(180, '#6E5847', '#7E6855')}
+              <path d="M180 222 C176 182, 184 138, 180 96 C178 70, 182 52, 180 38" stroke="#6B6257" stroke-width="17" stroke-linecap="round" fill="none"/>
+              ${padSVG(180, 32, 46, 14, '#2D4A3E')}${padSVG(172, 28, 28, 8, '#46705D')}
+              ${branchSVG(dimB, 'M176 122 C140 120, 110 116, 86 112', '#6B6257', 6, padSVG(84, 106, 32, 10, '#2D4A3E') + '<path d="M150 121 l6 6 M132 119 l6 6 M114 117 l6 6" stroke="#B8734B" stroke-width="2.5"/>')}
+              ${branchSVG(dimA, 'M184 168 C220 166, 250 164, 276 162', '#6B6257', 6.5, padSVG(278, 156, 34, 10, '#2D4A3E') + '<path d="M210 167 l6 6 M230 166 l6 6 M250 165 l6 6" stroke="#B8734B" stroke-width="2.5"/>')}
+              ${branchSVG(dimC, 'M182 92 C214 88, 242 84, 266 80', '#6B6257', 6, padSVG(268, 74, 30, 10, '#3B5E4F') + padSVG(224, 84, 12, 7, '#8A6A52') + '<path d="M208 89 l5 7 M220 87 l5 7 M232 85 l5 7" stroke="#965A38" stroke-width="3.5"/>')}
+              ${pinSVG('B', 70, 160, 100, 116)}
+              ${pinSVG('A', 292, 206, 260, 166)}
+              ${pinSVG('C', 300, 120, 256, 84)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q11',
+        code: 'DESAFIO #11',
+        level: 'Intermediário',
+        species: 'Acer Palmatum',
+        title: 'Qual galho sai?',
+        objective: 'Objetivo: remover o galho traseiro que compete com o ápice.',
+        correctOption: 'A',
+        xp: 75,
+        successExplanation: 'Muito bem! O galho A nasce atrás e sobe competindo com o ápice, criando um segundo topo confuso. Removê-lo devolve um único ápice claro e profundidade limpa.',
+        errorHints: {
+          B: 'O galho B é o primeiro galho e ancora a base da composição.',
+          C: 'O galho C forma o patamar esquerdo e equilibra a silhueta.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const dimA = !showOriginal && prunedBranch === 'A' ? 'branch-pruned' : '';
+          const dimB = !showOriginal && prunedBranch === 'B' ? 'branch-pruned' : '';
+          const dimC = !showOriginal && prunedBranch === 'C' ? 'branch-pruned' : '';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              ${potSVG(180, '#4A5550', '#5D6B64')}
+              ${branchSVG(dimA, 'M186 150 C210 118, 226 92, 234 64', '#8A7460', 5, padSVG(236, 56, 26, 10, '#B85337'))}
+              <path d="M178 220 C196 188, 196 148, 172 116 C150 88, 158 56, 182 38" stroke="#6E5A4B" stroke-width="15" stroke-linecap="round" fill="none"/>
+              ${padSVG(184, 32, 42, 13, '#A64B32')}${padSVG(176, 28, 26, 8, '#C96444')}
+              ${branchSVG(dimC, 'M166 96 C134 90, 106 86, 84 84', '#6E5A4B', 5.5, padSVG(80, 78, 32, 10, '#9E462E'))}
+              ${branchSVG(dimB, 'M190 166 C226 162, 258 158, 284 154', '#6E5A4B', 6.5, padSVG(286, 148, 36, 11, '#A64B32'))}
+              ${pinSVG('A', 282, 60, 244, 62)}
+              ${pinSVG('C', 62, 126, 92, 86)}
+              ${pinSVG('B', 300, 196, 268, 158)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q12',
+        code: 'DESAFIO #12',
+        level: 'Avançado',
+        species: 'Pinheiro Negro',
+        title: 'Duas decisões',
+        objective: 'Objetivo: remover o galho certo E corrigir o ápice.',
+        correctOption: 'B',
+        xp: 100,
+        optionLabels: { A: 'Remover B e manter o ápice', B: 'Remover A e encurtar o ápice', C: 'Só encurtar o ápice' },
+        successExplanation: 'Mestre! O galho A cruza a frente do tronco e fecha a profundidade, e o ápice está longo demais, pesando no topo. Remover A e encurtar o ápice resolve os dois problemas de uma vez.',
+        errorHints: {
+          A: 'Remover B tira o primeiro galho, e o ápice longo continua pesando.',
+          C: 'Encurtar o ápice ajuda, mas o galho A continua cruzando o tronco.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const dimA = !showOriginal && prunedBranch === 'B' ? 'branch-pruned' : '';
+          const dimB = !showOriginal && prunedBranch === 'A' ? 'branch-pruned' : '';
+          const apexShort = !showOriginal && prunedBranch === 'B';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              ${potSVG(180, '#3D3834', '#4E4842')}
+              <path d="M168 222 C158 186, 188 150, 176 110 C168 82, 178 54, 186 34" stroke="#5A4232" stroke-width="16" stroke-linecap="round" fill="none"/>
+              ${apexShort ? padSVG(188, 34, 34, 10, '#2A422B') : padSVG(196, 26, 48, 12, '#2A422B') + padSVG(216, 20, 30, 8, '#3C5E3E')}
+              ${branchSVG(dimB, 'M172 176 C214 174, 250 172, 280 170', '#5A4232', 6.5, padSVG(282, 164, 38, 10, '#2A422B'))}
+              ${branchSVG('', 'M176 96 C142 92, 114 88, 90 86', '#5A4232', 5.5, padSVG(86, 80, 32, 9, '#2A422B'))}
+              ${branchSVG(dimA, 'M180 132 C152 140, 128 148, 104 154', '#5A4232', 5, padSVG(102, 150, 28, 8, '#3C5E3E'))}
+              ${pinSVG('A', 66, 196, 114, 148)}
+              ${pinSVG('B', 298, 210, 264, 172)}
+              ${pinSVG('C', 286, 44, 226, 26)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q13',
+        code: 'DESAFIO #13',
+        level: 'Avançado',
+        species: 'Pinheiro em chokkan (vertical formal)',
+        title: 'Escolha o vaso',
+        objective: 'Objetivo: o vaso clássico do vertical formal.',
+        correctOption: 'C',
+        xp: 100,
+        optionLabels: { A: 'Oval esmaltado azul', B: 'Redondo alto esmaltado', C: 'Retangular raso sem esmalte' },
+        successExplanation: 'Clássico! O chokkan pede vaso retangular raso e sem esmalte: a sobriedade do vaso reforça a formalidade e a masculinidade do pinheiro ereto.',
+        errorHints: {
+          A: 'O oval esmaltado azul combina com caducifólias delicadas, não com um pinheiro formal.',
+          B: 'Vaso redondo alto é para cascatas e estilos informais; quebra a formalidade.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const chosen = !showOriginal && prunedBranch === 'C';
+          const dimA = chosen ? 'branch-pruned' : '';
+          const dimB = chosen ? 'branch-pruned' : '';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              <path d="M180 120 C178 96, 182 72, 180 50" stroke="#5A4232" stroke-width="11" stroke-linecap="round" fill="none"/>
+              ${padSVG(180, 42, 40, 11, '#2A422B')}
+              ${branchSVG('', 'M180 92 C152 88, 128 84, 108 82', '#5A4232', 4.5, padSVG(104, 76, 26, 8, '#2A422B'))}
+              ${branchSVG('', 'M180 104 C208 100, 232 96, 252 94', '#5A4232', 4.5, padSVG(256, 88, 26, 8, '#2A422B'))}
+              <g class="branch-anim ${dimA}">
+                <path d="M36 196 L116 196 L110 212 L42 212 Z" fill="#4E6E8E"/>
+                <rect x="32" y="192" width="88" height="5" rx="2" fill="#63849F"/>
+              </g>
+              <g class="branch-anim ${dimB}">
+                <path d="M150 168 L206 168 L200 212 L156 212 Z" fill="#8E4E5E"/>
+                <rect x="146" y="164" width="64" height="5" rx="2" fill="#A06375"/>
+              </g>
+              <g class="branch-anim">
+                <path d="M238 192 L332 192 L326 212 L244 212 Z" fill="#4A423C"/>
+                <rect x="234" y="188" width="102" height="5" rx="2" fill="#5D544C"/>
+              </g>
+              ${pinSVG('A', 76, 242, 76, 216)}
+              ${pinSVG('B', 178, 242, 178, 216)}
+              ${pinSVG('C', 285, 242, 285, 216)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q14',
+        code: 'DESAFIO #14',
+        level: 'Avançado',
+        species: 'Junípero Shimpaku',
+        title: 'Identifique o erro',
+        objective: 'Objetivo: qual shari cortou a veia viva?',
+        correctOption: 'A',
+        xp: 100,
+        successExplanation: 'Olho clínico! O shari A atravessa a veia viva que alimenta o ápice — tudo acima do corte tende a secar. Shari deve seguir apenas a madeira já morta, respeitando a linha de seiva.',
+        errorHints: {
+          B: 'O shari B segue o lado morto do tronco, sem tocar a veia viva.',
+          C: 'O jin C está numa extremidade secundária, sem risco para a seiva.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const dimA = !showOriginal && prunedBranch === 'A' ? 'branch-pruned' : '';
+          const dimB = !showOriginal && prunedBranch === 'B' ? 'branch-pruned' : '';
+          const dimC = !showOriginal && prunedBranch === 'C' ? 'branch-pruned' : '';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              ${potSVG(180, '#5A4B42', '#6E5A4E')}
+              <path d="M174 222 C140 190, 210 150, 172 104 C152 80, 176 56, 198 42" stroke="#6E4E3A" stroke-width="18" stroke-linecap="round" fill="none"/>
+              <path d="M174 222 C150 198, 196 168, 186 132 C180 110, 186 88, 198 62" stroke="#7FA35C" stroke-width="5" stroke-linecap="round" fill="none"/>
+              ${padSVG(202, 36, 42, 11, '#32523B')}
+              ${branchSVG(dimB, 'M196 150 C168 158, 150 172, 140 190', '#E0D6C7', 5, '')}
+              ${branchSVG(dimA, 'M196 116 C176 108, 160 100, 148 90', '#E0D6C7', 5.5, padSVG(188, 122, 9, 6, '#B84A39'))}
+              ${branchSVG(dimC, 'M180 84 C152 78, 130 72, 112 68', '#E0D6C7', 4, '')}
+              ${branchSVG('', 'M186 140 C220 136, 250 132, 276 128', '#6E4E3A', 5.5, padSVG(278, 122, 32, 9, '#32523B'))}
+              ${pinSVG('A', 120, 70, 152, 94)}
+              ${pinSVG('B', 108, 216, 140, 192)}
+              ${pinSVG('C', 86, 44, 110, 66)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q15',
+        code: 'DESAFIO #15',
+        level: 'Especialista',
+        species: 'Shohin de Shimpaku',
+        title: 'Duas decisões',
+        objective: 'Objetivo: compactar o shohin para exposição.',
+        correctOption: 'C',
+        xp: 150,
+        optionLabels: { A: 'Manter o ápice e remover o jin', B: 'Só reduzir o ápice', C: 'Reduzir o ápice e refinar o jin' },
+        successExplanation: 'Nível de exposição! O ápice longo quebra a proporção do shohin e o jin está grosseiro. Reduzir o ápice compacta a silhueta e refinar o jin com escova e calda sulfocálcica dá o acabamento que o concurso pede.',
+        errorHints: {
+          A: 'Remover o jin apaga a dramaticidade, e o ápice longo continua desproporcional.',
+          B: 'Reduzir o ápice ajuda, mas o jin grosseiro entrega o acabamento amador.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const done = !showOriginal && prunedBranch === 'C';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              ${potSVG(180, '#5A4B42', '#6E5A4E')}
+              <path d="M178 222 C150 196, 196 162, 176 124 C162 98, 178 76, 196 60" stroke="#6E4E3A" stroke-width="14" stroke-linecap="round" fill="none"/>
+              ${done ? padSVG(198, 58, 30, 9, '#32523B') : padSVG(206, 46, 42, 11, '#32523B') + padSVG(228, 40, 24, 7, '#3B6146')}
+              ${branchSVG('', 'M182 152 C216 148, 244 144, 268 140', '#6E4E3A', 5, padSVG(270, 134, 30, 9, '#32523B'))}
+              ${branchSVG('', 'M172 116 C146 110, 126 104, 110 100', done ? '#E6DFD3' : '#C9BBA6', done ? 3.5 : 5, done ? '' : padSVG(108, 96, 10, 6, '#C9BBA6'))}
+              ${branchSVG('', 'M180 184 C152 182, 130 180, 112 178', '#6E4E3A', 5, padSVG(108, 172, 28, 9, '#32523B'))}
+              ${pinSVG('A', 292, 52, 238, 44)}
+              ${pinSVG('B', 292, 110, 252, 142)}
+              ${pinSVG('C', 76, 70, 104, 96)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q16',
+        code: 'DESAFIO #16',
+        level: 'Especialista',
+        species: 'Desfolha de Acer',
+        title: 'Sequência correta',
+        objective: 'Objetivo: a ordem certa da desfolha parcial.',
+        correctOption: 'B',
+        xp: 150,
+        optionLabels: { A: 'Adubar → desfolhar → sol pleno', B: 'Desfolhar mantendo pecíolos → sombra filtrada → adubar após brotar', C: 'Desfolhar tudo → adubar forte → regar pouco' },
+        successExplanation: 'Precisão total! Desfolha-se mantendo os pecíolos para proteger as gemas, a árvore descansa em sombra filtrada e a adubação só volta quando a nova brotação se firma — assim as folhas novas nascem menores.',
+        errorHints: {
+          A: 'Adubar antes e sol pleno logo após estressam a árvore e geram folhas grandes.',
+          C: 'Desfolha total com adubação forte e pouca água é receita para enfraquecer o Acer.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const dimA = !showOriginal && prunedBranch === 'B' ? 'branch-pruned' : '';
+          const dimC = !showOriginal && prunedBranch === 'B' ? 'branch-pruned' : '';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              <text x="180" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#142921">🍁 desfolhar · 🌤️ sombra · 🌿 adubar</text>
+              <g class="branch-anim ${dimA}">${seqPanelSVG(16, ['🌿', '🍁', '☀️'])}</g>
+              <g class="branch-anim">${seqPanelSVG(130, ['🍁', '🌤️', '🌿'])}</g>
+              <g class="branch-anim ${dimC}">${seqPanelSVG(244, ['🍁', '🌿', '🏜️'])}</g>
+              ${pinSVG('A', 66, 232, 66, 198)}
+              ${pinSVG('B', 180, 232, 180, 198)}
+              ${pinSVG('C', 294, 232, 294, 198)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q17',
+        code: 'DESAFIO #17',
+        level: 'Especialista',
+        species: 'Junípero Moyogi',
+        title: 'Qual galho sai?',
+        objective: 'Objetivo: o galho de sacrifício já cumpriu o papel.',
+        correctOption: 'A',
+        xp: 150,
+        successExplanation: 'Leitura de mestre! O galho A é um galho de sacrifício: ele engrossou a base do tronco por anos, mas agora rouba energia e desequilibra o desenho. Removê-lo (e tratar o corte) libera a árvore para o refinamento.',
+        errorHints: {
+          B: 'O galho B é o sashi-eda definitivo do desenho; removê-lo destrói a estrutura.',
+          C: 'O galho C sustenta o patamar superior e o equilíbrio da copa.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const dimA = !showOriginal && prunedBranch === 'A' ? 'branch-pruned' : '';
+          const dimB = !showOriginal && prunedBranch === 'B' ? 'branch-pruned' : '';
+          const dimC = !showOriginal && prunedBranch === 'C' ? 'branch-pruned' : '';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              ${potSVG(180, '#4A423C', '#5D544C')}
+              <path d="M176 222 C196 196, 158 168, 182 132 C200 106, 188 70, 204 48" stroke="#6E4E3A" stroke-width="17" stroke-linecap="round" fill="none"/>
+              ${padSVG(206, 42, 40, 11, '#32523B')}
+              ${branchSVG(dimC, 'M192 96 C158 90, 130 86, 106 84', '#6E4E3A', 5.5, padSVG(102, 78, 32, 9, '#32523B'))}
+              ${branchSVG(dimB, 'M188 146 C224 142, 254 138, 280 134', '#6E4E3A', 6, padSVG(282, 128, 34, 10, '#32523B'))}
+              ${branchSVG(dimA, 'M178 196 C140 200, 106 206, 76 212', '#6E4E3A', 7.5, padSVG(72, 214, 30, 9, '#4E7D46') + padSVG(66, 210, 20, 6, '#67935A'))}
+              ${pinSVG('A', 52, 244, 66, 218)}
+              ${pinSVG('B', 302, 176, 268, 140)}
+              ${pinSVG('C', 70, 118, 96, 86)}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'q18',
+        code: 'DESAFIO #18',
+        level: 'Especialista',
+        species: 'Enxertia em Junípero',
+        title: 'Duas decisões',
+        objective: 'Objetivo: posicionar e proteger o enxerto.',
+        correctOption: 'B',
+        xp: 150,
+        optionLabels: { A: 'Enxertar no topo e deixar exposto', B: 'Enxertar na base fraca e selar com fita', C: 'Enxertar na base fraca sem selar' },
+        successExplanation: 'Completo! O enxerto vai onde falta força — na base fraca — com câmbio contra câmbio, e a fita de enxertia sela o contato, mantendo umidade até a fusão. No topo ele seria inútil, e sem selo o câmbio seca.',
+        errorHints: {
+          A: 'No topo o enxerto não corrige a base fraca, e exposto ele desidrata.',
+          C: 'A posição está certa, mas sem selo o câmbio seca e a fusão falha.'
+        },
+        renderSVG: (prunedBranch, showOriginal) => {
+          const grafted = !showOriginal && prunedBranch === 'B';
+          return `
+            <svg viewBox="0 0 360 280" class="w-full h-auto block select-none">
+              <rect width="360" height="280" fill="#F2EAE0"/>
+              ${potSVG(180, '#5A4B42', '#6E5A4E')}
+              <path d="M178 222 C162 192, 192 156, 178 116 C168 88, 180 60, 194 44" stroke="#6E4E3A" stroke-width="15" stroke-linecap="round" fill="none"/>
+              ${padSVG(196, 38, 40, 11, '#32523B')}
+              ${branchSVG('', 'M180 100 C148 96, 122 92, 100 90', '#6E4E3A', 5, padSVG(96, 84, 28, 9, '#32523B'))}
+              ${branchSVG('', 'M182 138 C216 134, 244 130, 268 126', '#6E4E3A', 5.5, padSVG(270, 120, 32, 9, '#32523B'))}
+              ${grafted
+                ? branchSVG('', 'M180 186 C148 190, 122 196, 100 202', '#6E4E3A', 5, padSVG(96, 204, 26, 9, '#4E7D46') + '<rect x="166" y="178" width="16" height="12" rx="3" fill="#D9CFC1"/>')
+                : branchSVG('', 'M180 186 C164 190, 152 194, 144 198', '#8A7460', 3.5, padSVG(140, 200, 14, 6, '#7A8A6A'))}
+              ${pinSVG('A', 276, 40, 222, 38)}
+              ${pinSVG('B', 96, 244, 108, 206)}
+              ${pinSVG('C', 300, 180, 262, 132)}
+            </svg>
+          `;
+        }
       }
     ];
 
@@ -853,9 +1515,74 @@
       return '#142921';
     }
 
-    function getFilteredChallenges() {
+    /* ===========================
+       1.2 PROGRESSÃO: DESBLOQUEIO, DESAFIO DO DIA E REVISÃO ESPAÇADA
+       =========================== */
+    const CHALLENGE_LEVELS = ['Básico', 'Intermediário', 'Avançado', 'Especialista'];
+    const LESSON_LEVELS = ['Iniciante', 'Intermediário', 'Avançado', 'Especialista'];
+    const LESSON_XP = { 'Iniciante': 30, 'Intermediário': 50, 'Avançado': 80, 'Especialista': 120 };
+    const REVIEW_DELAY_MS = 2 * 24 * 60 * 60 * 1000;
+
+    function isChallengeLevelUnlocked(level) {
+      const i = CHALLENGE_LEVELS.indexOf(level);
+      if (i <= 0) return true;
+      const prev = CHALLENGE_LEVELS[i - 1];
+      return CHALLENGES.filter(c => c.level === prev).every(c => state.quizStats.solvedIds.includes(c.id));
+    }
+
+    function isLessonLevelUnlocked(level) {
+      const i = LESSON_LEVELS.indexOf(level);
+      if (i <= 0) return true;
+      const prev = LESSON_LEVELS[i - 1];
+      return state.lessons.filter(l => l.level === prev).every(l => state.completedLessonIds.includes(l.id));
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getDailyChallenge() {
+      const unlocked = CHALLENGES.filter(c => isChallengeLevelUnlocked(c.level));
+      const pool = unlocked.length > 0 ? unlocked : CHALLENGES;
+      const key = todayKey();
+      let h = 0;
+      for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+      return pool[h % pool.length];
+    }
+
+    function isReviewDue(ch) {
+      const ts = state.quizStats.missedChallenges[ch.id];
+      return !!ts && !state.quizStats.solvedIds.includes(ch.id) && (Date.now() - ts) >= REVIEW_DELAY_MS;
+    }
+
+    function orderChallenges(list) {
+      const daily = getDailyChallenge();
+      return [...list].sort((a, b) => {
+        const ra = isReviewDue(a) ? 0 : 1, rb = isReviewDue(b) ? 0 : 1;
+        if (ra !== rb) return ra - rb;
+        const da = a.id === daily.id ? 0 : 1, db = b.id === daily.id ? 0 : 1;
+        if (da !== db) return da - db;
+        const la = isChallengeLevelUnlocked(a.level) ? 0 : 1, lb = isChallengeLevelUnlocked(b.level) ? 0 : 1;
+        return la - lb;
+      });
+    }
+
+    function getFilteredBase() {
       if (state.quizFilterLevel === 'Todos') return CHALLENGES;
       return CHALLENGES.filter(c => c.level === state.quizFilterLevel);
+    }
+
+    function buildChallengeOrder() {
+      challengeOrderIds = orderChallenges(getFilteredBase()).map(c => c.id);
+    }
+
+    function getFilteredChallenges() {
+      if (!challengeOrderIds) buildChallengeOrder();
+      const byId = {};
+      CHALLENGES.forEach(c => { byId[c.id] = c; });
+      const list = challengeOrderIds.map(id => byId[id]).filter(Boolean);
+      return list.length > 0 ? list : getFilteredBase();
     }
 
     function getActiveChallenge() {
@@ -866,9 +1593,34 @@
     }
 
     function getUserRank(xp) {
-      if (xp >= 250) return 'Avançado';
-      if (xp >= 100) return 'Intermediário';
+      if (xp >= 1800) return 'Especialista';
+      if (xp >= 900) return 'Avançado';
+      if (xp >= 300) return 'Intermediário';
       return 'Iniciante';
+    }
+
+    function attachLessonQuizzes(st) {
+      st.lessons.forEach(l => {
+        if (!l.quiz && LESSON_QUIZZES[l.id]) l.quiz = LESSON_QUIZZES[l.id];
+      });
+      return st;
+    }
+
+    function mergeLessons(savedLessons) {
+      const savedById = {};
+      (savedLessons || []).forEach(l => { savedById[l.id] = l; });
+      const merged = DEFAULT_STATE.lessons.map(def => {
+        const copy = JSON.parse(JSON.stringify(def));
+        const saved = savedById[def.id];
+        if (saved && Array.isArray(saved.steps)) {
+          copy.steps = copy.steps.map((s, i) => ({ text: s.text, done: !!(saved.steps[i] && saved.steps[i].done) }));
+        }
+        return copy;
+      });
+      (savedLessons || []).forEach(l => {
+        if (!merged.find(m => m.id === l.id)) merged.push(l);
+      });
+      return merged;
     }
 
     function loadState() {
@@ -877,14 +1629,17 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           // Garante campos novos caso usuário já tivesse estado salvo
-          return {
+          const st = {
             ...DEFAULT_STATE,
             ...parsed,
-            quizStats: { ...DEFAULT_STATE.quizStats, ...(parsed.quizStats || {}) }
+            quizStats: { ...DEFAULT_STATE.quizStats, ...(parsed.quizStats || {}) },
+            completedLessonIds: Array.isArray(parsed.completedLessonIds) ? parsed.completedLessonIds : [],
+            lessons: mergeLessons(parsed.lessons)
           };
+          return attachLessonQuizzes(st);
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      return attachLessonQuizzes(JSON.parse(JSON.stringify(DEFAULT_STATE)));
     }
 
     function saveState() {
@@ -1364,11 +2119,19 @@
       const stats = state.quizStats;
       const accuracy = stats.attempts > 0 ? Math.round((stats.correct / stats.attempts) * 100) : 0;
       const rank = getUserRank(stats.xp);
-      const levels = ['Todos', 'Básico', 'Intermediário', 'Avançado'];
+      const levels = ['Todos', 'Básico', 'Intermediário', 'Avançado', 'Especialista'];
       const list = getFilteredChallenges();
       const ch = getActiveChallenge();
       const prunedBranch = challengeUI.isCorrect ? ch.correctOption : null;
       const isSolvedBefore = stats.solvedIds.includes(ch.id);
+      const locked = !isChallengeLevelUnlocked(ch.level);
+      const prevLevel = CHALLENGE_LEVELS[CHALLENGE_LEVELS.indexOf(ch.level) - 1];
+      const prevTotal = prevLevel ? CHALLENGES.filter(c => c.level === prevLevel).length : 0;
+      const prevSolved = prevLevel ? CHALLENGES.filter(c => c.level === prevLevel && stats.solvedIds.includes(c.id)).length : 0;
+      const daily = getDailyChallenge();
+      const isDaily = ch.id === daily.id;
+      const dailyBonusPending = isDaily && stats.dailyBonusDate !== todayKey();
+      const reviewDue = isReviewDue(ch);
 
       return `
         <div class="space-y-4">
@@ -1392,13 +2155,24 @@
             </div>
           </div>
 
+          <p class="text-[11px] text-stone-500 px-1">${stats.solvedIds.length} de ${CHALLENGES.length} desafios resolvidos • ${state.completedLessonIds.length} de ${state.lessons.length} aulas concluídas</p>
+
+          <!-- Desafio do dia -->
+          ${!isDaily ? `
+            <button onclick="goToDailyChallenge()" class="w-full py-2.5 rounded-2xl bg-terra text-white text-xs font-bold shadow-sm hover:bg-terra-dark transition">
+              ⭐ Desafio do dia: ver agora (+25 XP de bônus)
+            </button>
+          ` : ''}
+
           <!-- Filtro por Nível -->
           <div class="flex gap-1.5 overflow-x-auto pb-1">
-            ${levels.map(lv => `
+            ${levels.map(lv => {
+              const lvLocked = lv !== 'Todos' && !isChallengeLevelUnlocked(lv);
+              return `
               <button onclick="setQuizLevelFilter('${lv}')" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${state.quizFilterLevel === lv ? 'bg-moss-dark text-white shadow-sm' : 'bg-white text-stone-600 border border-rice-subtle'}">
-                ${lv}
-              </button>
-            `).join('')}
+                ${lv}${lvLocked ? ' 🔒' : ''}
+              </button>`;
+            }).join('')}
           </div>
 
           <!-- Card Principal Editorial/Zen do Desafio -->
@@ -1408,6 +2182,11 @@
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-bold tracking-[0.14em] text-terra uppercase">${ch.code} • ${ch.level}</span>
                 <span class="text-[10px] text-rice/70 font-medium">${ch.species}${isSolvedBefore ? ' • ✓ Feito' : ''}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${isDaily ? `<span class="px-2 py-0.5 rounded-full bg-terra text-white text-[10px] font-bold">⭐ Desafio do dia${dailyBonusPending ? ' • +25 XP' : ''}</span>` : ''}
+                ${reviewDue ? `<span class="px-2 py-0.5 rounded-full bg-white/15 text-rice text-[10px] font-bold">🔁 Revisão</span>` : ''}
+                ${locked ? `<span class="px-2 py-0.5 rounded-full bg-white/15 text-rice text-[10px] font-bold">🔒 Bloqueado</span>` : ''}
               </div>
               <h2 class="font-serif text-3xl leading-tight font-semibold tracking-tight text-rice">${ch.title}</h2>
               <!-- Pílula clara com o Objetivo -->
@@ -1419,7 +2198,14 @@
             <!-- Área da Ilustração SVG em tom creme (#F2EAE0) -->
             <div class="relative bg-rice-cream">
               ${ch.renderSVG(prunedBranch, challengeUI.showBeforeAfter)}
-              ${challengeUI.isCorrect ? `
+              ${locked ? `
+                <div class="absolute inset-0 bg-moss-dark/70 backdrop-blur-[1px] flex flex-col items-center justify-center text-center text-rice p-5">
+                  <span class="text-3xl mb-2">🔒</span>
+                  <p class="text-sm font-bold">Nível ${ch.level} bloqueado</p>
+                  <p class="text-xs text-rice/85 mt-1 leading-relaxed">Resolva todos os desafios de ${prevLevel} para desbloquear (${prevSolved}/${prevTotal}).</p>
+                </div>
+              ` : ''}
+              ${challengeUI.isCorrect && !locked ? `
                 <button onclick="toggleBeforeAfter()" class="absolute top-2.5 right-2.5 px-3 py-1.5 rounded-full bg-moss-dark/85 text-white text-[10px] font-semibold backdrop-blur-sm shadow-sm hover:bg-moss-dark transition">
                   ${challengeUI.showBeforeAfter ? 'Ver depois (podado)' : 'Ver antes (original)'}
                 </button>
@@ -1439,16 +2225,24 @@
                   let btnClass = 'bg-white/10 hover:bg-white/20 text-rice border-white/20';
                   if (isSelected && opt === ch.correctOption) btnClass = 'bg-emerald-700 text-white border-emerald-400';
                   else if (isSelected && opt !== ch.correctOption) btnClass = 'bg-terra text-white border-terra-light';
+                  if (locked) btnClass = 'bg-white/5 text-rice/40 border-white/10 cursor-not-allowed';
                   return `
-                    <button onclick="selectChallengeOption('${opt}')" class="py-2.5 rounded-xl border text-sm font-bold transition ${btnClass}">
+                    <button ${locked ? 'disabled' : ''} onclick="selectChallengeOption('${opt}')" class="py-2.5 px-1 rounded-xl border text-sm font-bold transition ${btnClass}">
                       ${opt}
+                      ${ch.optionLabels ? `<span class="block text-[9px] font-medium leading-tight mt-1">${ch.optionLabels[opt]}</span>` : ''}
                     </button>
                   `;
                 }).join('')}
               </div>
 
+              ${locked ? `
+                <button onclick="nextChallenge()" class="w-full py-2.5 rounded-xl bg-rice-cream text-moss-dark text-xs font-bold hover:bg-white transition">
+                  Próximo Desafio →
+                </button>
+              ` : ''}
+
               <!-- Feedback Técnico -->
-              ${challengeUI.selectedOption ? (
+              ${!locked && challengeUI.selectedOption ? (
                 challengeUI.isCorrect ? `
                   <div class="p-3.5 rounded-2xl bg-emerald-900/70 border border-emerald-400/30 text-rice animate-fade space-y-2">
                     <div class="flex items-center justify-between">
@@ -1483,6 +2277,7 @@
 
     function selectChallengeOption(opt) {
       const ch = getActiveChallenge();
+      if (!isChallengeLevelUnlocked(ch.level)) return; // Nível bloqueado
       if (challengeUI.isCorrect) return; // Já acertou este card
 
       challengeUI.selectedOption = opt;
@@ -1493,16 +2288,28 @@
         challengeUI.showBeforeAfter = false;
         state.quizStats.correct += 1;
         state.quizStats.streak += 1;
+        delete state.quizStats.missedChallenges[ch.id];
+        let gained = 0;
         if (!state.quizStats.solvedIds.includes(ch.id)) {
           state.quizStats.solvedIds.push(ch.id);
-          state.quizStats.xp += ch.xp;
-          showToast(`+${ch.xp} XP! Excelente olho técnico.`, '🎉');
+          gained += ch.xp;
+        }
+        if (ch.id === getDailyChallenge().id && state.quizStats.dailyBonusDate !== todayKey()) {
+          gained += 25;
+          state.quizStats.dailyBonusDate = todayKey();
+        }
+        if (gained > 0) {
+          state.quizStats.xp += gained;
+          showToast(`+${gained} XP! Excelente olho técnico.`, '🎉');
         } else {
           showToast('Acertou novamente!', '✓');
         }
       } else {
         challengeUI.isCorrect = false;
         state.quizStats.streak = 0;
+        if (!state.quizStats.missedChallenges[ch.id]) {
+          state.quizStats.missedChallenges[ch.id] = Date.now();
+        }
       }
 
       saveState();
@@ -1530,8 +2337,10 @@
     }
 
     function nextChallenge() {
-      const list = getFilteredChallenges();
-      state.currentChallengeIndex = (state.currentChallengeIndex + 1) % list.length;
+      const currentId = getActiveChallenge().id;
+      buildChallengeOrder();
+      const idx = challengeOrderIds.indexOf(currentId);
+      state.currentChallengeIndex = (idx + 1) % challengeOrderIds.length;
       challengeUI = { selectedOption: null, showBeforeAfter: false, isCorrect: false };
       saveState();
       renderApp();
@@ -1540,14 +2349,26 @@
     function setQuizLevelFilter(lv) {
       state.quizFilterLevel = lv;
       state.currentChallengeIndex = 0;
+      challengeOrderIds = null;
+      challengeUI = { selectedOption: null, showBeforeAfter: false, isCorrect: false };
+      saveState();
+      renderApp();
+    }
+
+    function goToDailyChallenge() {
+      state.quizFilterLevel = 'Todos';
+      buildChallengeOrder();
+      const daily = getDailyChallenge();
+      const idx = challengeOrderIds.indexOf(daily.id);
+      state.currentChallengeIndex = idx >= 0 ? idx : 0;
       challengeUI = { selectedOption: null, showBeforeAfter: false, isCorrect: false };
       saveState();
       renderApp();
     }
 
     function renderTrilhaView() {
-      const levels = ['Todos', 'Iniciante', 'Intermediário', 'Avançado'];
-      const types = ['Todos', 'Coníferas', 'Caducifólias', 'Tropicais'];
+      const levels = ['Todos', 'Iniciante', 'Intermediário', 'Avançado', 'Especialista'];
+      const types = ['Todos', 'Coníferas', 'Caducifólias', 'Tropicais', 'Geral'];
 
       const filtered = state.lessons.filter(l => {
         const matchLevel = state.lessonFilters.level === 'Todos' || l.level === state.lessonFilters.level;
@@ -1559,17 +2380,19 @@
         <div class="space-y-4">
           <div>
             <h2 class="text-lg font-bold text-moss-dark">Trilhas & Aulas Práticas</h2>
-            <p class="text-xs text-stone-500">Evolua sua técnica por nível e espécie</p>
+            <p class="text-xs text-stone-500">Evolua sua técnica por nível e espécie • ${state.completedLessonIds.length} de ${state.lessons.length} aulas concluídas</p>
           </div>
 
           <!-- Filtros -->
           <div class="space-y-2">
             <div class="flex gap-1.5 overflow-x-auto pb-1">
-              ${levels.map(lv => `
+              ${levels.map(lv => {
+                const lvLocked = lv !== 'Todos' && !isLessonLevelUnlocked(lv);
+                return `
                 <button onclick="setLessonFilter('level', '${lv}')" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${state.lessonFilters.level === lv ? 'bg-moss text-white shadow-sm' : 'bg-white text-stone-600 border border-rice-subtle'}">
-                  ${lv}
-                </button>
-              `).join('')}
+                  ${lv}${lvLocked ? ' 🔒' : ''}
+                </button>`;
+              }).join('')}
             </div>
             <div class="flex gap-1.5 overflow-x-auto pb-1">
               ${types.map(tp => `
@@ -1589,11 +2412,27 @@
             ` : filtered.map(lesson => {
               const doneCount = lesson.steps.filter(s => s.done).length;
               const pct = Math.round((doneCount / lesson.steps.length) * 100);
+              const locked = !isLessonLevelUnlocked(lesson.level);
+              const completed = state.completedLessonIds.includes(lesson.id);
+              const prevLevel = LESSON_LEVELS[LESSON_LEVELS.indexOf(lesson.level) - 1];
+              const prevTotal = prevLevel ? state.lessons.filter(l => l.level === prevLevel).length : 0;
+              const prevDone = prevLevel ? state.lessons.filter(l => l.level === prevLevel && state.completedLessonIds.includes(l.id)).length : 0;
+              if (locked) {
+                return `
+                <div class="bg-white rounded-2xl p-4 border border-rice-subtle shadow-sm opacity-70">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-md bg-rice-subtle text-stone-500 text-[10px] font-semibold">${lesson.level}</span>
+                    <span class="text-[10px] text-stone-400">🔒 Bloqueada</span>
+                  </div>
+                  <h4 class="font-bold text-sm text-stone-500 mt-2">${lesson.title}</h4>
+                  <p class="text-xs text-stone-400 mt-1">Conclua todas as aulas de ${prevLevel} para desbloquear (${prevDone}/${prevTotal}).</p>
+                </div>`;
+              }
               return `
-                <div onclick="openLessonDetail('${lesson.id}')" class="bg-white rounded-2xl p-4 border border-rice-subtle shadow-sm hover:border-moss/40 transition cursor-pointer">
+                <div onclick="openLessonDetail('${lesson.id}')" class="bg-white rounded-2xl p-4 border ${completed ? 'border-moss/50' : 'border-rice-subtle'} shadow-sm hover:border-moss/40 transition cursor-pointer">
                   <div class="flex items-start justify-between gap-2">
                     <span class="px-2 py-0.5 rounded-md bg-moss-soft text-moss text-[10px] font-semibold">${lesson.level}</span>
-                    <span class="text-[10px] text-stone-400">⏱ ${lesson.duration}</span>
+                    <span class="text-[10px] text-stone-400">${completed ? '✓ Concluída' : '⏱ ' + lesson.duration}</span>
                   </div>
                   <h4 class="font-bold text-sm text-moss-dark mt-2">${lesson.title}</h4>
                   <p class="text-xs text-stone-500 mt-1 line-clamp-2">${lesson.summary}</p>
@@ -1621,8 +2460,49 @@
     function openLessonDetail(lessonId) {
       const lesson = state.lessons.find(l => l.id === lessonId);
       if (!lesson) return;
+      if (!isLessonLevelUnlocked(lesson.level)) return;
+      if (lessonQuizUI.lessonId !== lessonId) {
+        lessonQuizUI = { lessonId, answers: {}, verified: false };
+      }
       const doneCount = lesson.steps.filter(s => s.done).length;
       const pct = Math.round((doneCount / lesson.steps.length) * 100);
+      const completed = state.completedLessonIds.includes(lesson.id);
+      const quiz = lesson.quiz || [];
+      const lessonXp = LESSON_XP[lesson.level] || 30;
+
+      const quizHTML = quiz.length === 0 ? '' : `
+        <div class="space-y-3 mb-4">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Quiz de conclusão</p>
+            <span class="text-[10px] font-semibold ${completed ? 'text-moss' : 'text-terra-dark'}">${completed ? '✓ Aula concluída' : '+' + lessonXp + ' XP ao acertar tudo'}</span>
+          </div>
+          ${quiz.map((q, qi) => {
+            const chosen = completed ? q.correctIndex : lessonQuizUI.answers[qi];
+            const showResult = completed || lessonQuizUI.verified;
+            return `
+            <div class="p-3 rounded-xl bg-white border border-rice-subtle">
+              <p class="text-xs font-semibold text-moss-dark mb-2">${qi + 1}. ${q.question}</p>
+              <div class="space-y-1.5">
+                ${q.options.map((opt, oi) => {
+                  let cls = 'bg-rice border-rice-subtle text-stone-700 hover:border-moss/40';
+                  if (showResult && oi === q.correctIndex) cls = 'bg-moss-soft border-moss/50 text-moss-dark font-semibold';
+                  else if (showResult && chosen === oi && oi !== q.correctIndex) cls = 'bg-terra-light border-terra/50 text-terra-dark font-semibold';
+                  else if (!showResult && chosen === oi) cls = 'bg-moss-soft/60 border-moss/40 text-moss-dark font-semibold';
+                  return `<button ${completed ? 'disabled' : ''} onclick="answerLessonQuiz('${lesson.id}', ${qi}, ${oi})" class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${cls}">${opt}</button>`;
+                }).join('')}
+              </div>
+              ${showResult ? `<p class="text-[11px] text-stone-500 mt-2 leading-relaxed">${chosen === q.correctIndex ? '✓ ' : ''}${q.explanation}</p>` : ''}
+            </div>`;
+          }).join('')}
+          ${completed ? `
+            <p class="text-xs text-moss font-semibold text-center">Aula concluída — XP já concedido. 🎉</p>
+          ` : `
+            <button onclick="verifyLessonQuiz('${lesson.id}')" class="w-full py-2.5 rounded-xl bg-terra text-white text-xs font-bold hover:bg-terra-dark transition">
+              Verificar respostas
+            </button>
+          `}
+        </div>
+      `;
 
       document.getElementById('modal-lesson-content').innerHTML = `
         <div class="flex items-start justify-between gap-3 mb-3">
@@ -1630,6 +2510,7 @@
             <div class="flex items-center gap-2 mb-1">
               <span class="px-2 py-0.5 rounded-md bg-moss-soft text-moss text-[10px] font-semibold">${lesson.level}</span>
               <span class="px-2 py-0.5 rounded-md bg-terra-light text-terra-dark text-[10px] font-semibold">${lesson.type}</span>
+              ${completed ? '<span class="px-2 py-0.5 rounded-md bg-moss text-white text-[10px] font-semibold">✓ Concluída</span>' : ''}
             </div>
             <h3 class="text-base font-bold text-moss-dark leading-snug">${lesson.title}</h3>
           </div>
@@ -1660,6 +2541,8 @@
           `).join('')}
         </div>
 
+        ${quizHTML}
+
         <button onclick="closeModal('modal-lesson')" class="w-full py-2.5 rounded-xl bg-moss text-white text-xs font-semibold">
           Concluir Visualização
         </button>
@@ -1671,6 +2554,38 @@
       const lesson = state.lessons.find(l => l.id === lessonId);
       if (!lesson) return;
       lesson.steps[stepIndex].done = !lesson.steps[stepIndex].done;
+      saveState();
+      openLessonDetail(lessonId);
+      renderApp();
+    }
+
+    function answerLessonQuiz(lessonId, questionIndex, optionIndex) {
+      if (state.completedLessonIds.includes(lessonId)) return;
+      if (lessonQuizUI.lessonId !== lessonId) {
+        lessonQuizUI = { lessonId, answers: {}, verified: false };
+      }
+      lessonQuizUI.answers[questionIndex] = optionIndex;
+      lessonQuizUI.verified = false;
+      openLessonDetail(lessonId);
+    }
+
+    function verifyLessonQuiz(lessonId) {
+      const lesson = state.lessons.find(l => l.id === lessonId);
+      if (!lesson || !lesson.quiz) return;
+      if (Object.keys(lessonQuizUI.answers).length < lesson.quiz.length) {
+        showToast('Responda todas as perguntas do quiz', '✏️');
+        return;
+      }
+      lessonQuizUI.verified = true;
+      const allCorrect = lesson.quiz.every((q, i) => lessonQuizUI.answers[i] === q.correctIndex);
+      if (allCorrect && !state.completedLessonIds.includes(lessonId)) {
+        state.completedLessonIds.push(lessonId);
+        const xp = LESSON_XP[lesson.level] || 30;
+        state.quizStats.xp += xp;
+        showToast(`Aula concluída! +${xp} XP`, '🎉');
+      } else if (!allCorrect) {
+        showToast('Quase! Reveja as respostas marcadas', '🌱');
+      }
       saveState();
       openLessonDetail(lessonId);
       renderApp();
