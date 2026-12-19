@@ -174,7 +174,7 @@
 
     <!-- Barra de navegação inferior fixa -->
     <nav class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-rice-subtle px-2 py-2 flex items-center justify-around z-20">
-      <button data-tab="colecao" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition-all text-moss">
+      <button data-tab="colecao" class="nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all text-moss">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22v-6"/>
           <path d="M9 16a3 3 0 1 1 6 0"/>
@@ -184,7 +184,7 @@
         <span class="text-[10px] font-semibold">Coleção</span>
       </button>
 
-      <button data-tab="diario" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition-all text-stone-400">
+      <button data-tab="diario" class="nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all text-stone-400">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
           <circle cx="12" cy="13" r="3"/>
@@ -192,14 +192,14 @@
         <span class="text-[10px] font-medium">Diário & IA</span>
       </button>
 
-      <button data-tab="aulas" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition-all text-stone-400">
+      <button data-tab="aulas" class="nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all text-stone-400">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
         </svg>
         <span class="text-[10px] font-medium">Aulas</span>
       </button>
 
-      <button data-tab="calendario" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition-all text-stone-400">
+      <button data-tab="calendario" class="nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all text-stone-400">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="4" width="18" height="18" rx="2"/>
           <path d="M16 2v4"/>
@@ -209,7 +209,15 @@
         <span class="text-[10px] font-medium">Calendário</span>
       </button>
 
-      <button data-tab="rega" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition-all text-stone-400">
+      <button data-tab="especies" class="nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all text-stone-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-9 3-.6 6-.5 8 0-.3 2-.8 5-2 8-1.5 3.8-4 8-7 8z"/>
+          <path d="M4 21c4-6 8-10 12-12"/>
+        </svg>
+        <span class="text-[10px] font-medium">Espécies</span>
+      </button>
+
+      <button data-tab="rega" class="nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all text-stone-400">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
         </svg>
@@ -265,6 +273,13 @@
       </div>
     </div>
 
+    <!-- Modal: Detalhe da Espécie -->
+    <div id="modal-species" class="hidden fixed sm:absolute inset-0 bg-black/45 backdrop-blur-[2px] z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div id="modal-species-content" class="bg-rice w-full sm:rounded-3xl rounded-t-3xl p-5 shadow-2xl max-h-[90%] overflow-y-auto animate-fade">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+
     <!-- Toast de Notificação (substitui alert()) -->
     <div id="toast" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-moss-dark text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap animate-fade">
       <span id="toast-icon">✓</span>
@@ -283,6 +298,7 @@
       activeTab: 'colecao',
       calendarCursor: null, // 'YYYY-MM' do mês exibido no Calendário (null = mês atual)
       selectedCalendarDate: null, // 'YYYY-MM-DD' do dia selecionado no Calendário
+      speciesFilters: { search: '', region: 'Todas', placement: 'Todos', category: 'Todas' }, // filtros da aba Espécies
       selectedBonsaiId: 'b1',
       bonsais: [
         {
@@ -1645,6 +1661,7 @@
             ...DEFAULT_STATE,
             ...parsed,
             quizStats: { ...DEFAULT_STATE.quizStats, ...(parsed.quizStats || {}) },
+            speciesFilters: { ...DEFAULT_STATE.speciesFilters, ...(parsed.speciesFilters || {}) },
             completedLessonIds: Array.isArray(parsed.completedLessonIds) ? parsed.completedLessonIds : [],
             lessons: mergeLessons(parsed.lessons)
           };
@@ -1733,6 +1750,7 @@
       else if (state.activeTab === 'diario') renderDiario(container);
       else if (state.activeTab === 'aulas') renderAulas(container);
       else if (state.activeTab === 'calendario') renderCalendario(container);
+      else if (state.activeTab === 'especies') renderEspecies(container);
       else if (state.activeTab === 'rega') renderRega(container);
     }
 
@@ -2964,6 +2982,671 @@
           </div>
         </div>
       `;
+    }
+
+
+    /* ===========================
+       8. ABA 6: ESPÉCIES (GUIA + CALENDÁRIO POR ESPÉCIE)
+       =========================== */
+    const SPECIES_MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const SPECIES_MONTH_LABELS = { jan: 'Jan', fev: 'Fev', mar: 'Mar', abr: 'Abr', mai: 'Mai', jun: 'Jun', jul: 'Jul', ago: 'Ago', set: 'Set', out: 'Out', nov: 'Nov', dez: 'Dez' };
+    const SPECIES_REGIONS = ['Sul', 'Sudeste', 'Centro-Oeste', 'Nordeste', 'Norte'];
+    const SPECIES_REGION_SHORT = { Sul: 'Sul', Sudeste: 'SE', 'Centro-Oeste': 'CO', Nordeste: 'NE', Norte: 'Norte' };
+    const SPECIES_CATEGORIES = ['Conífera', 'Caducifólia', 'Tropical', 'Frutífera', 'Florífera'];
+
+    // Calendários pensados para o hemisfério sul: dormência jun–ago, brotação set–nov, crescimento forte dez–fev
+    const SPECIES = [
+      // ---------- CONÍFERAS ----------
+      {
+        id: 'shimpaku', name: 'Juniper Shimpaku', scientific: 'Juniperus chinensis var. sargentii', category: 'Conífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor úmido prolongado (fungos)', 'Apodrecimento radicular', 'Cochonilha', 'Sol fraco deixa a folhagem rala'],
+        water: 'Regar quando a superfície do substrato secar; odeia encharcamento.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Aramação'], mai: ['Poda estrutural'], jun: ['Dormência', 'Proteção'], jul: ['Dormência'], ago: ['Transplante'], set: ['Transplante', 'Adubação'], out: ['Pinçamento'], nov: ['Pinçamento', 'Adubação'], dez: ['Pinçamento'] },
+        tip: 'Pinçamento com os dedos, nunca com tesoura nas pontas (a tesoura escurece a folhagem).'
+      },
+      {
+        id: 'procumbens', name: 'Juniper Procumbens (nana)', scientific: "Juniperus procumbens 'Nana'", category: 'Conífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Boa', Norte: 'Difícil' },
+        risks: ['Excesso de umidade nas raízes', 'Cochonilha', 'Geada forte em vaso pequeno', 'Sombra reduz a densidade'],
+        water: 'Moderada; deixar secar levemente entre as regas.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência', 'Proteção'], ago: ['Transplante'], set: ['Adubação'], out: ['Pinçamento'], nov: ['Pinçamento'], dez: ['Pinçamento', 'Adubação'] },
+        tip: 'O hábito prostrado é perfeito para cascata (kengai) e semi-cascata.'
+      },
+      {
+        id: 'pinheiro-negro', name: 'Pinheiro Negro Japonês', scientific: 'Pinus thunbergii', category: 'Conífera',
+        sunHours: '8 h ou mais de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor sem inverno definido enfraquece a planta', 'Apodrecimento radicular', 'Pulgões nas velas', 'Adubar na época do mekiri atrapalha o equilíbrio'],
+        water: 'Regar fundo e deixar secar; substrato muito drenante.',
+        calendar: { jan: ['Adubação'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Aramação'], mai: ['Poda estrutural'], jun: ['Dormência'], jul: ['Dormência', 'Proteção'], ago: ['Transplante'], set: ['Adubação', 'Pinçamento'], out: ['Pinçamento'], nov: ['Adubação'], dez: ['Pinçamento'] },
+        tip: 'O mekiri no início do verão gera brotação traseira e agulhas curtas.'
+      },
+      {
+        id: 'pinheiro-vermelho', name: 'Pinheiro Vermelho Japonês', scientific: 'Pinus densiflora', category: 'Conífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Difícil', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor excessivo', 'Umidade no verão (fungos)', 'Geada tardia nas velas', 'Raízes sensíveis no transplante'],
+        water: 'Moderada; proteger de chuva prolongada.',
+        calendar: { jan: ['Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Aramação'], mai: ['Poda estrutural'], jun: ['Dormência'], jul: ['Dormência', 'Proteção'], ago: ['Transplante'], set: ['Pinçamento'], out: ['Adubação'], nov: ['Pinçamento'], dez: ['Descanso'] },
+        tip: 'Mais delicado que o pinheiro negro: evite mekiri agressivo.'
+      },
+      {
+        id: 'pinheiro-branco', name: 'Pinheiro Branco Japonês', scientific: 'Pinus parviflora', category: 'Conífera',
+        sunHours: '6–8 h (sol da manhã)', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Difícil', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor forte queima as agulhas', 'Excesso de água', 'Falta de frio invernal', 'Enxerto sensível'],
+        water: 'Regas moderadas; proteger do sol forte da tarde no verão.',
+        calendar: { jan: ['Proteção'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Aramação'], mai: ['Poda estrutural'], jun: ['Dormência'], jul: ['Dormência', 'Proteção'], ago: ['Transplante'], set: ['Adubação'], out: ['Pinçamento'], nov: ['Adubação'], dez: ['Proteção'] },
+        tip: 'Crescimento lento: o pinçamento de velas na primavera equilibra o vigor.'
+      },
+      {
+        id: 'podocarpo', name: 'Podocarpo', scientific: 'Podocarpus macrophyllus', category: 'Conífera',
+        sunHours: '4–6 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Boa', Norte: 'Boa' },
+        risks: ['Geada forte', 'Cochonilha', 'Crescimento lento (exige paciência)', 'Sombra causa alongamento'],
+        water: 'Manter levemente úmido; tolera seca curta.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso', 'Proteção'], ago: ['Transplante'], set: ['Adubação'], out: ['Pinçamento'], nov: ['Pinçamento', 'Adubação'], dez: ['Pinçamento'] },
+        tip: 'Aceita poda drástica e brota bem em madeira velha.'
+      },
+      {
+        id: 'taxus', name: 'Taxus (Teixo)', scientific: 'Taxus cuspidata', category: 'Conífera',
+        sunHours: '4–6 h (meia-sombra ok)', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Difícil', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor acima de 30 °C', 'Apodrecimento radicular', 'Geada em raízes expostas', 'Sementes tóxicas'],
+        water: 'Úmido sem encharcar; sensível a seca prolongada.',
+        calendar: { jan: ['Proteção'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência'], ago: ['Transplante'], set: ['Adubação'], out: ['Pinçamento'], nov: ['Poda estrutural'], dez: ['Proteção'] },
+        tip: 'Um dos poucos bonsais que tolera sombra; excelente para madeira morta.'
+      },
+      {
+        id: 'criptomeria', name: 'Criptoméria', scientific: 'Cryptomeria japonica', category: 'Conífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Difícil', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor seco', 'Vento seco queima as pontas', 'Apodrecimento radicular', 'Ar seco constante'],
+        water: 'Regas frequentes; gosta de umidade constante.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Aramação'], mai: ['Poda estrutural'], jun: ['Dormência'], jul: ['Dormência', 'Proteção'], ago: ['Transplante'], set: ['Adubação'], out: ['Pinçamento'], nov: ['Pinçamento'], dez: ['Pinçamento', 'Adubação'] },
+        tip: 'Pinçar as pontas com os dedos mantém a folhagem densa e macia.'
+      },
+      {
+        id: 'tuia', name: 'Tuia', scientific: 'Thuja occidentalis', category: 'Conífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Boa', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor úmido (fungos)', 'Cochonilha', 'Seca prolongada', 'Geada em vaso pequeno'],
+        water: 'Regular; não deixar secar por completo.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência', 'Proteção'], ago: ['Transplante'], set: ['Adubação'], out: ['Pinçamento'], nov: ['Pinçamento'], dez: ['Descanso'] },
+        tip: 'Responde bem à poda de formação e aceita estilos formais.'
+      },
+      // ---------- CADUCIFÓLIAS ----------
+      {
+        id: 'ulmeiro', name: 'Ulmeiro Chinês', scientific: 'Ulmus parvifolia', category: 'Caducifólia',
+        sunHours: '6–8 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Boa', Norte: 'Boa' },
+        risks: ['Cochonilha', 'Geada forte', 'Crescimento desordenado sem poda', 'Seca prolongada'],
+        water: 'Regas frequentes na estação de crescimento.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Desfolha'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Poda estrutural'], jun: ['Dormência'], jul: ['Dormência', 'Transplante'], ago: ['Transplante'], set: ['Pinçamento', 'Adubação'], out: ['Pinçamento'], nov: ['Pinçamento'], dez: ['Desfolha', 'Adubação'] },
+        tip: 'A desfolha no verão reduz o tamanho das folhas e aumenta a ramificação.'
+      },
+      {
+        id: 'acer-palmatum', name: 'Acer Palmatum', scientific: 'Acer palmatum', category: 'Caducifólia',
+        sunHours: '4–6 h (sol da manhã)', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Difícil', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Vento seco e sol forte queimam as bordas', 'Falta de frio (brotação irregular)', 'Geada tardia', 'Apodrecimento radicular'],
+        water: 'Úmido constante sem encharcar; proteger do vento.',
+        calendar: { jan: ['Proteção'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência', 'Poda estrutural'], ago: ['Transplante'], set: ['Pinçamento'], out: ['Pinçamento', 'Adubação'], nov: ['Adubação'], dez: ['Desfolha'] },
+        tip: 'Sol só da manhã e quebra-vento preservam as folhas delicadas.'
+      },
+      {
+        id: 'acer-tridente', name: 'Acer Tridente', scientific: 'Acer buergerianum', category: 'Caducifólia',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor extremo', 'Geada tardia', 'Pulgões na primavera', 'Seca no verão'],
+        water: 'Regas generosas durante o crescimento.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Desfolha'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência', 'Poda estrutural'], ago: ['Transplante'], set: ['Pinçamento'], out: ['Pinçamento', 'Adubação'], nov: ['Adubação'], dez: ['Desfolha'] },
+        tip: 'Mais vigoroso e tolerante que o palmatum; ótimo para nebari radial.'
+      },
+      {
+        id: 'cerejeira', name: 'Cerejeira', scientific: 'Prunus serrulata', category: 'Caducifólia',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Difícil', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Falta de frio (não floresce)', 'Fungos em clima úmido', 'Geada nas flores', 'Galhos velhos raramente brotam'],
+        water: 'Regular; evitar molhar as flores.',
+        calendar: { jan: ['Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência'], ago: ['Floração', 'Transplante'], set: ['Floração'], out: ['Pinçamento'], nov: ['Adubação'], dez: ['Pinçamento'] },
+        tip: 'Poda forte logo após a floração; cortes grandes cicatrizam mal.'
+      },
+      {
+        id: 'macieira', name: 'Macieira', scientific: 'Malus domestica', category: 'Caducifólia',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Boa', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Falta de frio (frutificação fraca)', 'Pulgões e cochonilha', 'Sarna (fungo)', 'Excesso de frutos esgota a planta'],
+        water: 'Regular; mais água durante a frutificação.',
+        calendar: { jan: ['Frutificação'], fev: ['Frutificação', 'Adubação'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Poda estrutural'], jun: ['Dormência'], jul: ['Dormência', 'Poda estrutural'], ago: ['Transplante'], set: ['Floração'], out: ['Floração', 'Pinçamento'], nov: ['Adubação'], dez: ['Frutificação'] },
+        tip: 'Raleie os frutos para não exaurir a árvore.'
+      },
+      {
+        id: 'glicinia', name: 'Glicínia', scientific: 'Wisteria floribunda', category: 'Caducifólia',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Falta de frio (floração pobre)', 'Crescimento descontrolado', 'Raízes agressivas', 'Seca na floração'],
+        water: 'Abundante; gosta de substrato sempre úmido.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência', 'Poda estrutural'], ago: ['Transplante'], set: ['Floração'], out: ['Floração', 'Pinçamento'], nov: ['Adubação'], dez: ['Pinçamento'] },
+        tip: 'A poda de verão dos brotos longos estimula os botões florais.'
+      },
+      {
+        id: 'carvalho', name: 'Carvalho', scientific: 'Quercus robur', category: 'Caducifólia',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Difícil', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Falta de dormência fria', 'Oídio em clima úmido', 'Crescimento lento', 'Geada tardia'],
+        water: 'Moderada; tolera seca curta.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência', 'Poda estrutural'], ago: ['Transplante'], set: ['Pinçamento'], out: ['Pinçamento'], nov: ['Adubação'], dez: ['Descanso'] },
+        tip: 'Poda estrutural no inverno, com a planta sem folhas.'
+      },
+      {
+        id: 'faia', name: 'Faia', scientific: 'Fagus sylvatica', category: 'Caducifólia',
+        sunHours: '4–6 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Difícil', 'Centro-Oeste': 'Difícil', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor (não tolera verões quentes)', 'Falta de frio invernal', 'Seca', 'Geada tardia'],
+        water: 'Úmido constante; muito sensível a seca.',
+        calendar: { jan: ['Proteção'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência', 'Poda estrutural'], ago: ['Transplante'], set: ['Pinçamento'], out: ['Adubação'], nov: ['Descanso'], dez: ['Proteção'] },
+        tip: 'Só prospera onde o inverno é frio de verdade (serras do Sul).'
+      },
+      {
+        id: 'chorao', name: 'Chorão (Salgueiro)', scientific: 'Salix babylonica', category: 'Caducifólia',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Boa', Norte: 'Boa' },
+        risks: ['Seca (muito sedento)', 'Madeira frágil', 'Crescimento excessivo', 'Raízes entopem a drenagem'],
+        water: 'Abundante; aceita prato com água sob o vaso.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Transplante'], ago: ['Transplante'], set: ['Pinçamento'], out: ['Pinçamento', 'Adubação'], nov: ['Pinçamento'], dez: ['Pinçamento'] },
+        tip: 'Estacas enraízam na água em poucos dias — ótimo para treinar.'
+      },
+      {
+        id: 'buxinho', name: 'Buxinho', scientific: 'Buxus sempervirens', category: 'Tropical',
+        sunHours: '4–6 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Boa', Norte: 'Difícil' },
+        risks: ['Cochonilha', 'Fungos em umidade constante', 'Crescimento lento', 'Calor extremo'],
+        water: 'Moderada; tolera seca curta.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Transplante'], set: ['Adubação'], out: ['Pinçamento'], nov: ['Pinçamento'], dez: ['Adubação'] },
+        tip: 'Madeira dura e folhagem miúda: ideal para shohin.'
+      },
+      // ---------- TROPICAIS ----------
+      {
+        id: 'ficus-retusa', name: 'Ficus Retusa', scientific: 'Ficus retusa', category: 'Tropical',
+        sunHours: '6–8 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada queima as folhas', 'Cochonilha', 'Sombra causa alongamento', 'Mudança brusca de ambiente derruba folhas'],
+        water: 'Regar quando a superfície secar; tolera descuido curto.',
+        calendar: { jan: ['Transplante', 'Poda estrutural'], fev: ['Desfolha', 'Adubação'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Aramação'], jun: ['Descanso', 'Proteção'], jul: ['Descanso', 'Proteção'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento', 'Adubação'], dez: ['Desfolha'] },
+        tip: 'Raízes aéreas surgem com umidade alta do ar.'
+      },
+      {
+        id: 'ficus-benjamina', name: 'Ficus Benjamina', scientific: 'Ficus benjamina', category: 'Tropical',
+        sunHours: '4–6 h de sol direto', placement: 'Interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Queda de folhas ao mudar de lugar', 'Cochonilha', 'Geada', 'Ar seco de interior'],
+        water: 'Regular; gosta de umidade do ar.',
+        calendar: { jan: ['Poda estrutural'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento'], dez: ['Adubação'] },
+        tip: 'Não mude de lugar com frequência: ele "estranha" e derruba as folhas.'
+      },
+      {
+        id: 'ficus-microcarpa', name: 'Ficus Microcarpa', scientific: 'Ficus microcarpa', category: 'Tropical',
+        sunHours: '6–8 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada', 'Cochonilha', 'Crescimento rápido sem poda', 'Raízes agressivas'],
+        water: 'Generosa no verão; reduzir no inverno.',
+        calendar: { jan: ['Transplante'], fev: ['Desfolha', 'Adubação'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Poda estrutural'], jun: ['Descanso', 'Proteção'], jul: ['Descanso'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante', 'Pinçamento'], nov: ['Adubação'], dez: ['Desfolha'] },
+        tip: 'O ficus mais usado no Brasil: aceita poda drástica e enxertia de raízes.'
+      },
+      {
+        id: 'ficus-religiosa', name: 'Figueira Sagrada', scientific: 'Ficus religiosa', category: 'Tropical',
+        sunHours: '6–8 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada', 'Cochonilha', 'Folhas grandes sem desfolha', 'Seca prolongada'],
+        water: 'Regular; substrato levemente úmido.',
+        calendar: { jan: ['Transplante'], fev: ['Desfolha'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Aramação'], jun: ['Descanso', 'Proteção'], jul: ['Descanso'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento'], dez: ['Desfolha', 'Adubação'] },
+        tip: 'Desfolhas repetidas reduzem bem as folhas em forma de coração.'
+      },
+      {
+        id: 'carmona', name: 'Carmona', scientific: 'Carmona retusa', category: 'Tropical',
+        sunHours: '4–6 h de sol direto', placement: 'Interno com luz forte',
+        regions: { Sul: 'Difícil', Sudeste: 'Boa', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Frio abaixo de 10 °C', 'Cochonilha', 'Troca de ambiente', 'Ar seco'],
+        water: 'Manter úmido; não tolera seca.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso', 'Proteção'], jul: ['Descanso', 'Proteção'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento'], dez: ['Adubação'] },
+        tip: 'Floresce e frutifica em miniatura quase o ano todo no calor.'
+      },
+      {
+        id: 'serissa', name: 'Serissa', scientific: 'Serissa foetida', category: 'Tropical',
+        sunHours: '4–6 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Boa' },
+        risks: ['Geada', 'Queda de folhas com mudança de rotina', 'Cochonilha', 'Seca'],
+        water: 'Frequente; sensível a seca.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso', 'Proteção'], jul: ['Descanso'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento', 'Adubação'], dez: ['Pinçamento'] },
+        tip: 'Flores brancas minúsculas quase o ano todo; a folha amassada tem cheiro forte.'
+      },
+      {
+        id: 'murta', name: 'Murta', scientific: 'Murraya paniculata', category: 'Tropical',
+        sunHours: '6–8 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada', 'Cochonilha', 'Sombra impede a floração', 'Pulgões nos brotos'],
+        water: 'Regular; mais água na floração.',
+        calendar: { jan: ['Floração', 'Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso', 'Proteção'], jul: ['Descanso'], ago: ['Adubação'], set: ['Floração'], out: ['Pinçamento'], nov: ['Transplante'], dez: ['Floração'] },
+        tip: 'Flores perfumadas de jasmim e frutinhos vermelhos decorativos.'
+      },
+      {
+        id: 'cha-de-fukien', name: 'Chá-de-Fukien', scientific: 'Ehretia microphylla', category: 'Tropical',
+        sunHours: '6–8 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada', 'Cochonilha', 'Seca prolongada', 'Crescimento desordenado'],
+        water: 'Regular; tolera seca curta.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso', 'Proteção'], jul: ['Descanso'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento'], dez: ['Adubação'] },
+        tip: 'Casca rugosa e folhas miúdas dão aspecto envelhecido rápido.'
+      },
+      {
+        id: 'schefflera', name: 'Schefflera', scientific: 'Schefflera arboricola', category: 'Tropical',
+        sunHours: '4–6 h de sol direto', placement: 'Interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada', 'Cochonilha', 'Excesso de água', 'Folhas grandes sem poda'],
+        water: 'Moderada; deixar secar levemente entre regas.',
+        calendar: { jan: ['Poda estrutural'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento'], dez: ['Adubação'] },
+        tip: 'Tolera interior melhor que a maioria; a poda mantém as folhas menores.'
+      },
+      {
+        id: 'portulacaria', name: 'Portulacaria Afra', scientific: 'Portulacaria afra', category: 'Tropical',
+        sunHours: '6–8 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Excesso de água apodrece o tronco', 'Geada', 'Cochonilha', 'Sombra causa alongamento'],
+        water: 'Pouca: regar só com o substrato seco.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso', 'Proteção'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento'], dez: ['Adubação'] },
+        tip: 'Suculenta de tronco grosso: pode sem medo, ela brota de volta.'
+      },
+      {
+        id: 'jade', name: 'Jade', scientific: 'Crassula ovata', category: 'Tropical',
+        sunHours: '6–8 h de sol direto', placement: 'Externo / interno com luz forte',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Excesso de água', 'Geada', 'Cochonilha', 'Sol forte repentino queima as folhas'],
+        water: 'Pouca; substrato bem drenante.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso', 'Proteção'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento'], dez: ['Descanso'] },
+        tip: 'As folhas armazenam água: na dúvida, não regue.'
+      },
+      {
+        id: 'ligustro', name: 'Ligustro', scientific: 'Ligustrum sinense', category: 'Tropical',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Boa', Norte: 'Boa' },
+        risks: ['Cochonilha', 'Geada forte em vaso pequeno', 'Crescimento rápido', 'Pulgões'],
+        water: 'Regular; muito vigoroso no verão.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Desfolha'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Poda estrutural'], jun: ['Descanso'], jul: ['Transplante'], ago: ['Transplante', 'Adubação'], set: ['Pinçamento'], out: ['Pinçamento'], nov: ['Adubação'], dez: ['Desfolha'] },
+        tip: 'Um dos mais fáceis para iniciantes; aceita poda drástica.'
+      },
+      // ---------- FRUTÍFERAS ----------
+      {
+        id: 'jabuticaba', name: 'Jabuticaba', scientific: 'Plinia cauliflora', category: 'Frutífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada forte', 'Seca prolongada', 'Cochonilha', 'Crescimento lento'],
+        water: 'Abundante; gosta de substrato sempre úmido.',
+        calendar: { jan: ['Frutificação', 'Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Transplante'], set: ['Floração'], out: ['Frutificação'], nov: ['Pinçamento'], dez: ['Floração'] },
+        tip: 'Flores e frutos nascem no tronco; rega generosa estimula a frutificação.'
+      },
+      {
+        id: 'pitanga', name: 'Pitanga', scientific: 'Eugenia uniflora', category: 'Frutífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada forte', 'Cochonilha', 'Seca na frutificação', 'Mosca-das-frutas'],
+        water: 'Regular; mais água com frutos.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Floração'], set: ['Floração', 'Adubação'], out: ['Frutificação'], nov: ['Frutificação', 'Pinçamento'], dez: ['Adubação'] },
+        tip: 'As folhas novas avermelhadas são um espetáculo à parte.'
+      },
+      {
+        id: 'roma', name: 'Romã', scientific: 'Punica granatum', category: 'Frutífera',
+        sunHours: '8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Boa' },
+        risks: ['Umidade excessiva (fungos)', 'Geada forte', 'Cochonilha', 'Falta de sol impede a floração'],
+        water: 'Moderada; tolera seca.',
+        calendar: { jan: ['Frutificação'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência'], ago: ['Transplante'], set: ['Adubação'], out: ['Floração'], nov: ['Floração'], dez: ['Frutificação'] },
+        tip: "A variedade 'Nana' é a mais indicada para bonsai."
+      },
+      {
+        id: 'oliveira', name: 'Oliveira', scientific: 'Olea europaea', category: 'Frutífera',
+        sunHours: '8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Boa', Norte: 'Difícil' },
+        risks: ['Umidade excessiva (fungos)', 'Geada forte', 'Cochonilha', 'Substrato encharcado'],
+        water: 'Pouca a moderada; odeia encharcamento.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Transplante'], set: ['Floração'], out: ['Floração', 'Adubação'], nov: ['Pinçamento'], dez: ['Frutificação'] },
+        tip: 'Tronco retorcido e folhas prateadas; pode viver séculos.'
+      },
+      {
+        id: 'tamarindo', name: 'Tamarindo', scientific: 'Tamarindus indica', category: 'Frutífera',
+        sunHours: '8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Difícil', Sudeste: 'Boa', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Frio abaixo de 5 °C', 'Geada', 'Crescimento lento em clima ameno', 'Cochonilha'],
+        water: 'Moderada; tolera seca.',
+        calendar: { jan: ['Pinçamento', 'Adubação'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso', 'Proteção'], jul: ['Descanso', 'Proteção'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Pinçamento'], dez: ['Adubação'] },
+        tip: 'As folhas compostas fecham à noite; o tronco ganha caráter com a idade.'
+      },
+      {
+        id: 'acerola', name: 'Acerola', scientific: 'Malpighia emarginata', category: 'Frutífera',
+        sunHours: '8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada', 'Cochonilha', 'Seca na frutificação', 'Pulgões'],
+        water: 'Regular; frutifica melhor com rega constante.',
+        calendar: { jan: ['Frutificação'], fev: ['Pinçamento'], mar: ['Floração'], abr: ['Adubação'], mai: ['Poda estrutural'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Adubação'], set: ['Floração'], out: ['Frutificação'], nov: ['Pinçamento'], dez: ['Frutificação'] },
+        tip: 'Floresce e frutifica várias vezes ao ano no calor.'
+      },
+      {
+        id: 'genipapo', name: 'Genipapo', scientific: 'Genipa americana', category: 'Frutífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada', 'Seca prolongada', 'Cochonilha', 'Folhas grandes sem poda'],
+        water: 'Regular a abundante.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Adubação'], set: ['Floração'], out: ['Pinçamento'], nov: ['Transplante'], dez: ['Frutificação'] },
+        tip: 'Nativa brasileira; as folhas reduzem bem com pinçamento constante.'
+      },
+      {
+        id: 'limoeiro', name: 'Limoeiro', scientific: 'Citrus × limon', category: 'Frutífera',
+        sunHours: '8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada', 'Cochonilha', 'Pulgões', 'Deficiência de micronutrientes (folhas amareladas)'],
+        water: 'Regular; não tolera seca longa.',
+        calendar: { jan: ['Frutificação'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Adubação'], set: ['Floração'], out: ['Floração', 'Pinçamento'], nov: ['Transplante'], dez: ['Frutificação'] },
+        tip: 'Flores perfumadas e frutos quase o ano todo em clima quente.'
+      },
+      // ---------- FLORÍFERAS ----------
+      {
+        id: 'azaleia', name: 'Azaleia Satsuki', scientific: 'Rhododendron indicum', category: 'Florífera',
+        sunHours: '4–6 h (sol da manhã)', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor forte', 'Água alcalina (clorose)', 'Apodrecimento radicular', 'Geada nos botões'],
+        water: 'Úmido constante; prefere água levemente ácida.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Adubação'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência'], ago: ['Transplante'], set: ['Floração'], out: ['Floração', 'Poda estrutural'], nov: ['Adubação'], dez: ['Pinçamento'] },
+        tip: 'Poda logo após a floração: os botões do ano seguinte nascem no verão.'
+      },
+      {
+        id: 'primavera', name: 'Primavera (Bougainvillea)', scientific: 'Bougainvillea glabra', category: 'Florífera',
+        sunHours: '8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada (sensível)', 'Excesso de água impede a floração', 'Cochonilha', 'Espinhos no manuseio'],
+        water: 'Pouca; um pouco de seca estimula a floração.',
+        calendar: { jan: ['Floração', 'Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso', 'Proteção'], jul: ['Descanso'], ago: ['Adubação'], set: ['Floração'], out: ['Floração'], nov: ['Transplante'], dez: ['Floração'] },
+        tip: 'Quanto mais sol e menos água, mais flores.'
+      },
+      {
+        id: 'ipe', name: 'Ipê', scientific: 'Handroanthus impetiginosus', category: 'Florífera',
+        sunHours: '8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Boa', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Geada forte', 'Seca prolongada', 'Cochonilha', 'Crescimento lento em vaso'],
+        water: 'Moderada; tolera seca.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Floração'], set: ['Floração'], out: ['Pinçamento'], nov: ['Transplante'], dez: ['Adubação'] },
+        tip: 'Floresce sem folhas no fim do inverno; pode após a floração.'
+      },
+      {
+        id: 'flamboyant-mirim', name: 'Flamboyant Mirim', scientific: 'Caesalpinia pulcherrima', category: 'Florífera',
+        sunHours: '8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Difícil', Sudeste: 'Boa', 'Centro-Oeste': 'Excelente', Nordeste: 'Excelente', Norte: 'Excelente' },
+        risks: ['Frio e geada', 'Excesso de água', 'Cochonilha', 'Crescimento desordenado'],
+        water: 'Moderada; tolera seca.',
+        calendar: { jan: ['Floração'], fev: ['Pinçamento'], mar: ['Adubação'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso', 'Proteção'], jul: ['Descanso', 'Proteção'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Transplante'], nov: ['Floração'], dez: ['Floração'] },
+        tip: 'Flores exóticas quase o ano todo no calor; a poda mantém o porte.'
+      },
+      {
+        id: 'caliandra', name: 'Caliandra', scientific: 'Calliandra tweedii', category: 'Florífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Excelente', Nordeste: 'Boa', Norte: 'Boa' },
+        risks: ['Geada forte', 'Seca prolongada', 'Cochonilha', 'Sombra impede a floração'],
+        water: 'Regular; mais água na floração.',
+        calendar: { jan: ['Pinçamento'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Descanso'], jul: ['Descanso'], ago: ['Adubação'], set: ['Pinçamento'], out: ['Floração'], nov: ['Floração'], dez: ['Floração', 'Pinçamento'] },
+        tip: 'Flores vermelhas em pompom; as folhas fecham à noite.'
+      },
+      {
+        id: 'cotoneaster', name: 'Cotoneaster', scientific: 'Cotoneaster horizontalis', category: 'Florífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Boa', 'Centro-Oeste': 'Boa', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor úmido (fungos)', 'Cochonilha', 'Geada em vaso pequeno', 'Excesso de água'],
+        water: 'Moderada; tolera seca curta.',
+        calendar: { jan: ['Frutificação'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência'], ago: ['Transplante'], set: ['Floração'], out: ['Floração'], nov: ['Adubação'], dez: ['Frutificação'] },
+        tip: 'Os frutinhos vermelhos no outono e inverno são o destaque.'
+      },
+      {
+        id: 'piracanta', name: 'Piracanta', scientific: 'Pyracantha coccinea', category: 'Florífera',
+        sunHours: '6–8 h de sol direto', placement: 'Externo',
+        regions: { Sul: 'Excelente', Sudeste: 'Excelente', 'Centro-Oeste': 'Boa', Nordeste: 'Difícil', Norte: 'Difícil' },
+        risks: ['Calor úmido (fogo bacteriano)', 'Cochonilha', 'Espinhos', 'Excesso de água'],
+        water: 'Moderada; tolera seca.',
+        calendar: { jan: ['Frutificação'], fev: ['Adubação'], mar: ['Pinçamento'], abr: ['Poda estrutural'], mai: ['Aramação'], jun: ['Dormência'], jul: ['Dormência'], ago: ['Transplante'], set: ['Floração'], out: ['Floração'], nov: ['Adubação'], dez: ['Frutificação'] },
+        tip: 'Pode após a floração para não perder os frutos alaranjados.'
+      }
+    ];
+
+    function normalizeSpeciesText(s) {
+      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function getFilteredSpecies() {
+      const f = state.speciesFilters;
+      const q = normalizeSpeciesText((f.search || '').trim());
+      return SPECIES.filter(sp => {
+        if (q && !normalizeSpeciesText(sp.name).includes(q) && !normalizeSpeciesText(sp.scientific).includes(q)) return false;
+        if (f.region !== 'Todas' && sp.regions[f.region] === 'Difícil') return false;
+        if (f.placement === 'Externo' && !sp.placement.startsWith('Externo')) return false;
+        if (f.placement === 'Interno' && !sp.placement.toLowerCase().includes('interno')) return false;
+        if (f.category !== 'Todas' && sp.category !== f.category) return false;
+        return true;
+      });
+    }
+
+    function speciesRegionBadgeClass(rating) {
+      if (rating === 'Excelente') return 'bg-moss text-white';
+      if (rating === 'Boa') return 'bg-terra-light text-terra-dark';
+      return 'bg-stone-200 text-stone-500';
+    }
+
+    function speciesTaskChipClass(task) {
+      if (task === 'Transplante') return 'bg-terra text-white';
+      if (task === 'Poda estrutural') return 'bg-moss text-white';
+      if (task === 'Pinçamento') return 'bg-moss-soft text-moss-dark';
+      if (task === 'Aramação') return 'bg-rice-subtle text-stone-700';
+      if (task === 'Adubação') return 'bg-terra-light text-terra-dark';
+      if (task === 'Desfolha') return 'bg-lime-100 text-lime-800';
+      if (task === 'Floração') return 'bg-rose-100 text-rose-700';
+      if (task === 'Frutificação') return 'bg-amber-100 text-amber-800';
+      if (task === 'Proteção') return 'bg-sky-100 text-sky-700';
+      return 'bg-stone-200 text-stone-600'; // Dormência / Descanso
+    }
+
+    function speciesCardHTML(sp) {
+      const currentMonth = SPECIES_MONTHS[new Date().getMonth()];
+      const monthTasks = (sp.calendar[currentMonth] || []).join(' · ');
+      const regionBadges = SPECIES_REGIONS.map(r =>
+        `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-bold ${speciesRegionBadgeClass(sp.regions[r])}" title="${r}: ${sp.regions[r]}">${SPECIES_REGION_SHORT[r]}</span>`
+      ).join('');
+      return `
+        <div onclick="openSpeciesDetail('${sp.id}')" class="bg-white rounded-2xl p-4 border border-rice-subtle shadow-sm hover:border-moss/40 transition cursor-pointer active:scale-[0.99]">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-moss-dark leading-snug">${sp.name}</h3>
+              <p class="text-[11px] text-stone-400 italic">${sp.scientific}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-moss-soft text-moss text-[10px] font-semibold shrink-0">${sp.category}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-stone-600 mb-2.5">
+            <span><span class="font-semibold text-moss-dark">Sol:</span> ${sp.sunHours}</span>
+            <span><span class="font-semibold text-moss-dark">Local:</span> ${sp.placement}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 mb-2.5">${regionBadges}</div>
+          <p class="text-[11px] text-stone-500"><span class="font-semibold text-terra-dark">Neste mês:</span> ${monthTasks}</p>
+        </div>`;
+    }
+
+    function speciesResultsHTML() {
+      const list = getFilteredSpecies();
+      if (!list.length) {
+        return '<div class="bg-white rounded-2xl p-5 border border-rice-subtle text-center"><p class="text-xs text-stone-500">Nenhuma espécie encontrada com esses filtros.</p><button onclick="clearSpeciesFilters()" class="mt-2 text-xs font-semibold text-moss underline">Limpar filtros</button></div>';
+      }
+      return list.map(speciesCardHTML).join('');
+    }
+
+    function speciesCountText() {
+      const n = getFilteredSpecies().length;
+      const label = n === 1 ? 'espécie' : 'espécies';
+      return n === SPECIES.length ? `${n} ${label}` : `${n} de ${SPECIES.length} ${label}`;
+    }
+
+    function updateSpeciesResults() {
+      const resultsEl = document.getElementById('species-results');
+      if (resultsEl) resultsEl.innerHTML = speciesResultsHTML();
+      const countEl = document.getElementById('species-count');
+      if (countEl) countEl.textContent = speciesCountText();
+    }
+
+    function setSpeciesSearch(value) {
+      state.speciesFilters.search = value;
+      saveState();
+      updateSpeciesResults();
+    }
+
+    function setSpeciesFilter(key, value) {
+      state.speciesFilters[key] = value;
+      saveState();
+      renderApp();
+    }
+
+    function clearSpeciesFilters() {
+      state.speciesFilters = { search: '', region: 'Todas', placement: 'Todos', category: 'Todas' };
+      saveState();
+      renderApp();
+    }
+
+    function speciesFilterChips(key, options, current) {
+      return options.map(opt => `
+        <button onclick="setSpeciesFilter('${key}', '${opt}')" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${current === opt ? 'bg-moss-dark text-white shadow-sm' : 'bg-white text-stone-600 border border-rice-subtle'}">${opt}</button>
+      `).join('');
+    }
+
+    function renderEspecies(container) {
+      const f = state.speciesFilters;
+      const hasFilters = f.search || f.region !== 'Todas' || f.placement !== 'Todos' || f.category !== 'Todas';
+      container.innerHTML = `
+        <div class="animate-fade space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-moss-dark">Guia de Espécies</h2>
+            <p class="text-xs text-stone-500">Sol, região do Brasil, riscos e calendário de cultivo por espécie</p>
+          </div>
+
+          <!-- Busca -->
+          <div class="relative">
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="species-search" value="${(f.search || '').replace(/"/g, '&quot;')}" oninput="setSpeciesSearch(this.value)" placeholder="Buscar por nome ou nome científico..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss" />
+          </div>
+
+          <!-- Filtros -->
+          <div class="space-y-2.5">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 mb-1.5">Região do Brasil</p>
+              <div class="flex gap-1.5 overflow-x-auto pb-1">${speciesFilterChips('region', ['Todas', ...SPECIES_REGIONS], f.region)}</div>
+            </div>
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 mb-1.5">Local</p>
+              <div class="flex gap-1.5 overflow-x-auto pb-1">${speciesFilterChips('placement', ['Todos', 'Externo', 'Interno'], f.placement)}</div>
+            </div>
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 mb-1.5">Categoria</p>
+              <div class="flex gap-1.5 overflow-x-auto pb-1">${speciesFilterChips('category', ['Todas', ...SPECIES_CATEGORIES], f.category)}</div>
+            </div>
+          </div>
+
+          <!-- Legenda das regiões + contagem -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-[10px] font-medium text-stone-500">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-moss"></span>Excelente</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-terra"></span>Boa</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-stone-300"></span>Difícil</span>
+            </div>
+            ${hasFilters ? '<button onclick="clearSpeciesFilters()" class="text-[11px] font-semibold text-terra-dark underline shrink-0">Limpar filtros</button>' : ''}
+          </div>
+
+          <p id="species-count" class="text-xs font-bold text-moss-dark">${speciesCountText()}</p>
+
+          <div id="species-results" class="space-y-2.5">${speciesResultsHTML()}</div>
+        </div>
+      `;
+    }
+
+    function openSpeciesDetail(speciesId) {
+      const sp = SPECIES.find(s => s.id === speciesId);
+      if (!sp) return;
+      const currentMonth = SPECIES_MONTHS[new Date().getMonth()];
+
+      const regionBadges = SPECIES_REGIONS.map(r =>
+        `<span class="px-2 py-1 rounded-full text-[10px] font-bold ${speciesRegionBadgeClass(sp.regions[r])}">${r} · ${sp.regions[r]}</span>`
+      ).join('');
+
+      const calendarCells = SPECIES_MONTHS.map(m => {
+        const isCurrent = m === currentMonth;
+        const tasks = (sp.calendar[m] || []).map(t =>
+          `<span class="inline-block px-1.5 py-0.5 rounded-md text-[9px] font-semibold leading-tight ${speciesTaskChipClass(t)}">${t}</span>`
+        ).join(' ');
+        return `
+          <div class="rounded-xl p-2 border ${isCurrent ? 'bg-moss-dark border-moss-dark shadow-sm' : 'bg-white border-rice-subtle'}">
+            <p class="text-[10px] font-bold mb-1.5 ${isCurrent ? 'text-rice' : 'text-moss-dark'}">${SPECIES_MONTH_LABELS[m]}${isCurrent ? ' · agora' : ''}</p>
+            <div class="flex flex-wrap gap-1">${tasks}</div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('modal-species-content').innerHTML = `
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-md bg-moss-soft text-moss text-[10px] font-semibold">${sp.category}</span>
+            </div>
+            <h3 class="text-base font-bold text-moss-dark leading-snug">${sp.name}</h3>
+            <p class="text-[11px] text-stone-400 italic">${sp.scientific}</p>
+          </div>
+          <button onclick="closeModal('modal-species')" class="w-8 h-8 rounded-full bg-rice-subtle flex items-center justify-center text-stone-600 font-bold shrink-0">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <div class="p-3 rounded-2xl bg-white border border-rice-subtle">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 mb-0.5">Sol por dia</p>
+            <p class="text-xs font-semibold text-moss-dark">${sp.sunHours}</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-white border border-rice-subtle">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 mb-0.5">Melhor local</p>
+            <p class="text-xs font-semibold text-moss-dark">${sp.placement}</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-white border border-rice-subtle col-span-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 mb-0.5">Rega</p>
+            <p class="text-xs text-stone-600 leading-relaxed">${sp.water}</p>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2">Adaptação por região do Brasil</p>
+          <div class="flex flex-wrap gap-1.5">${regionBadges}</div>
+        </div>
+
+        <div class="mb-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2">Riscos principais</p>
+          <ul class="space-y-1.5">
+            ${sp.risks.map(r => `<li class="flex items-start gap-2 text-xs text-stone-600"><span class="text-terra font-bold mt-px">•</span><span>${r}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="mb-4 p-3 rounded-2xl bg-moss-soft/60 border border-moss/20">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-moss mb-1">Dica prática</p>
+          <p class="text-xs text-moss-dark leading-relaxed">${sp.tip}</p>
+        </div>
+
+        <div class="mb-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-2">Calendário anual de cultivo</p>
+          <div class="grid grid-cols-3 gap-1.5">${calendarCells}</div>
+          <p class="text-[10px] text-stone-400 mt-2">Calendário para o hemisfério sul: dormência no inverno (jun–ago), brotação na primavera (set–nov) e crescimento forte no verão (dez–fev).</p>
+        </div>
+
+        <button onclick="closeModal('modal-species')" class="w-full py-2.5 rounded-xl bg-moss text-white text-xs font-semibold">
+          Fechar
+        </button>
+      `;
+      openModal('modal-species');
     }
 
     // Inicialização
