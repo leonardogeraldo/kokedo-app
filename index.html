@@ -379,6 +379,41 @@
           isAI: false
         }
       ],
+      masterRequests: [
+        {
+          id: 'mr-seed-1',
+          bonsaiId: 'b1',
+          focus: 'Poda',
+          status: 'respondida',
+          createdAt: '2026-12-10',
+          messages: [
+            { role: 'aluno', text: 'Mestre, as velas do topo estão bem mais fortes que as da base. Devo fazer o mekiri agora ou esperar as agulhas abrirem?', date: '2026-12-10' },
+            { role: 'mestre', text: 'Boa observação. Publiquei o parecer abaixo com o passo a passo para equilibrar o vigor.', date: '2026-12-11' }
+          ],
+          parecer: {
+            text: 'A árvore está vigorosa e bem conduzida. O desequilíbrio entre topo e base é típico do pinheiro negro nesta fase: o ápice concentra energia e enfraquece os galhos baixos se nada for feito. Faça o mekiri nas velas fortes do topo agora, mantendo as fracas da base intactas.',
+            recommendations: [
+              'Reduzir as velas fortes do terço superior para 1/3 do comprimento',
+              'Não tocar nas velas fracas dos galhos baixos nesta temporada',
+              'Suspender a adubação por 3 semanas após o corte',
+              'Reavaliar a brotação traseira em 45 dias e registrar foto no diário'
+            ],
+            vigor: 4,
+            date: '2026-12-11'
+          }
+        },
+        {
+          id: 'mr-seed-2',
+          bonsaiId: 'b2',
+          focus: 'Saúde',
+          status: 'aguardando',
+          createdAt: '2026-12-17',
+          messages: [
+            { role: 'aluno', text: 'Notei algumas folhas amareladas na parte interna da copa e o substrato secando rápido demais. Pode ser falta de luz interna ou problema de raiz?', date: '2026-12-17' }
+          ],
+          parecer: null
+        }
+      ],
       lessonFilters: {
         level: 'Todos',
         type: 'Todos'
@@ -683,6 +718,11 @@
 
     let state = loadState();
     let pendingAIAnalysis = null;
+    // Análise do Mestre (simulação): desbloqueio apenas em memória volátil, nunca salvo
+    let masterUnlocked = false;
+    let masterFormOpen = false;
+    let masterCodeError = false;
+    let openMasterRequestId = null;
     let uploadedPhotoPreview = null;
     // Estado volátil do desafio atual
     let challengeUI = {
@@ -1663,6 +1703,7 @@
             quizStats: { ...DEFAULT_STATE.quizStats, ...(parsed.quizStats || {}) },
             speciesFilters: { ...DEFAULT_STATE.speciesFilters, ...(parsed.speciesFilters || {}) },
             completedLessonIds: Array.isArray(parsed.completedLessonIds) ? parsed.completedLessonIds : [],
+            masterRequests: Array.isArray(parsed.masterRequests) ? parsed.masterRequests : JSON.parse(JSON.stringify(DEFAULT_STATE.masterRequests)),
             lessons: mergeLessons(parsed.lessons)
           };
           return attachLessonQuizzes(st);
@@ -1810,6 +1851,8 @@
                         <span class="px-2 py-0.5 rounded-md bg-moss-soft/80 text-moss text-[10px] font-medium">${b.stage}</span>
                       </div>
 
+                      ${masterPendingChip(b.id)}
+
                       <!-- Barra de Saúde -->
                       <div class="mt-3">
                         <div class="w-full h-1.5 bg-rice-subtle rounded-full overflow-hidden">
@@ -1937,6 +1980,9 @@
               ${pendingAIAnalysis ? renderAIResultCard(pendingAIAnalysis) : ''}
             </div>
           </div>
+
+          <!-- Seção Análise do Mestre (simulação) -->
+          ${renderMasterSection(selected)}
 
           <!-- Formulário Nova Anotação Manual -->
           <div class="bg-white rounded-3xl p-4 border border-rice-subtle shadow-sm">
@@ -2112,6 +2158,373 @@
 
       saveState();
       showToast('Anotação registrada!');
+      renderApp();
+    }
+
+    /* ===========================
+       5.1 ANÁLISE DO MESTRE (SIMULAÇÃO)
+       =========================== */
+    const MASTER_DEMO_CODE = 'mestre123';
+    const MASTER_FOCUS_OPTIONS = ['Poda', 'Saúde', 'Aramação', 'Transplante', 'Exposição/Concurso', 'Outro'];
+
+    function escMaster(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function masterToday() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function masterStatusMeta(status) {
+      if (status === 'respondida') return { label: 'Respondida', cls: 'bg-moss-soft text-moss' };
+      if (status === 'em_analise') return { label: 'Em análise', cls: 'bg-terra-light text-terra-dark' };
+      return { label: 'Aguardando análise', cls: 'bg-rice-subtle text-stone-600' };
+    }
+
+    function masterRequestsFor(bonsaiId) {
+      return (state.masterRequests || [])
+        .filter(r => r.bonsaiId === bonsaiId)
+        .slice()
+        .sort((a, b) => (b.createdAt > a.createdAt ? 1 : -1));
+    }
+
+    function masterPendingChip(bonsaiId) {
+      const reqs = masterRequestsFor(bonsaiId);
+      const pending = reqs.find(r => r.status === 'aguardando' || r.status === 'em_analise');
+      if (pending) {
+        return `<div class="mt-2.5"><span class="px-2 py-0.5 rounded-full bg-terra-light text-terra-dark text-[10px] font-semibold">🎓 Análise do mestre: ${masterStatusMeta(pending.status).label.toLowerCase()}</span></div>`;
+      }
+      if (reqs.some(r => r.status === 'respondida')) {
+        return `<div class="mt-2.5"><span class="px-2 py-0.5 rounded-full bg-moss-soft text-moss text-[10px] font-semibold">🎓 Parecer do mestre disponível</span></div>`;
+      }
+      return '';
+    }
+
+    function renderMasterMessage(msg) {
+      const isMaster = msg.role === 'mestre';
+      return `
+        <div class="flex ${isMaster ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[88%] rounded-2xl px-3 py-2 border ${isMaster ? 'bg-moss-soft/70 border-moss/30 rounded-br-md' : 'bg-rice border-rice-subtle rounded-bl-md'}">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="text-[10px] font-bold ${isMaster ? 'text-moss' : 'text-terra-dark'}">${isMaster ? '🎓 Mestre' : '🌱 Aluno'}</span>
+              <span class="text-[9px] text-stone-400">${formatDateBR(msg.date)}</span>
+            </div>
+            <p class="text-xs text-stone-700 leading-relaxed">${escMaster(msg.text)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMasterParecer(req) {
+      const p = req.parecer;
+      if (!p) return '';
+      const stars = p.vigor ? `<span class="text-terra text-xs tracking-wide">${'★'.repeat(p.vigor)}${'☆'.repeat(5 - p.vigor)}</span> <span class="text-[10px] text-stone-500">vigor ${p.vigor}/5</span>` : '';
+      return `
+        <div class="rounded-2xl border border-moss/30 overflow-hidden">
+          <div class="bg-moss-dark text-white px-3.5 py-2 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold">🎓 Parecer do Mestre</span>
+            <span class="text-[10px] text-white/70">${formatDateBR(p.date)}</span>
+          </div>
+          <div class="bg-moss-soft/40 px-3.5 py-3 space-y-2.5">
+            <p class="text-xs text-stone-700 leading-relaxed">${escMaster(p.text)}</p>
+            ${p.recommendations && p.recommendations.length ? `
+              <div>
+                <p class="text-[10px] font-semibold uppercase text-stone-400 mb-1">Recomendações</p>
+                <ul class="space-y-1">
+                  ${p.recommendations.map(r => `<li class="text-xs text-stone-700 flex items-start gap-1.5"><span class="text-moss mt-0.5">•</span><span>${escMaster(r)}</span></li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+            ${stars ? `<div class="flex items-center gap-1.5">${stars}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMasterRequestCard(req) {
+      const meta = masterStatusMeta(req.status);
+      const isOpen = openMasterRequestId === req.id;
+      const p = req.parecer || {};
+      return `
+        <div class="rounded-2xl border border-rice-subtle bg-white overflow-hidden">
+          <button onclick="toggleMasterRequest('${req.id}')" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-moss-dark truncate">Foco: ${escMaster(req.focus)}</p>
+              <p class="text-[10px] text-stone-400">Solicitado em ${formatDateBR(req.createdAt)} • ${req.messages.length} ${req.messages.length === 1 ? 'mensagem' : 'mensagens'}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${meta.cls}">${meta.label}</span>
+              <span class="text-stone-400 text-xs">${isOpen ? '▲' : '▼'}</span>
+            </div>
+          </button>
+
+          ${isOpen ? `
+            <div class="px-3.5 pb-3.5 space-y-3 border-t border-rice-subtle pt-3">
+              <!-- Conversa aluno × mestre -->
+              <div class="space-y-2">
+                ${req.messages.map(renderMasterMessage).join('')}
+              </div>
+
+              ${renderMasterParecer(req)}
+
+              ${!req.parecer && !masterUnlocked ? `
+                <div class="rounded-xl bg-rice border border-dashed border-rice-subtle px-3 py-2.5 text-center">
+                  <p class="text-[11px] text-stone-500">🔒 O parecer é escrito apenas pelo mestre. Área restrita ao modo Mestre.</p>
+                </div>
+              ` : ''}
+
+              ${masterUnlocked ? `
+                <!-- Ações do mestre -->
+                <div class="rounded-2xl bg-terra-light/50 border border-terra/25 p-3 space-y-2.5">
+                  <p class="text-[11px] font-bold text-terra-dark">🎓 Área do Mestre</p>
+                  ${req.status === 'aguardando' ? `
+                    <button onclick="masterSetStatus('${req.id}', 'em_analise')" class="w-full py-2 rounded-xl bg-white border border-terra/40 text-terra-dark text-xs font-semibold hover:bg-terra-light transition">
+                      Iniciar análise
+                    </button>
+                  ` : ''}
+                  <div>
+                    <label class="block text-[10px] font-medium text-stone-500 mb-1">Texto da análise (parecer)</label>
+                    <textarea id="parecer-text-${req.id}" rows="3" placeholder="Escreva a análise da planta..." class="w-full px-3 py-2 rounded-xl bg-white border border-rice-subtle text-xs focus:outline-none focus:border-moss resize-none">${escMaster(p.text || '')}</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-medium text-stone-500 mb-1">Recomendações (uma por linha)</label>
+                    <textarea id="parecer-recs-${req.id}" rows="3" placeholder="Ex.: Reduzir velas fortes do topo&#10;Suspender adubação por 3 semanas" class="w-full px-3 py-2 rounded-xl bg-white border border-rice-subtle text-xs focus:outline-none focus:border-moss resize-none">${escMaster((p.recommendations || []).join('\n'))}</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-medium text-stone-500 mb-1">Avaliação de vigor (opcional)</label>
+                    <select id="parecer-vigor-${req.id}" class="w-full px-3 py-2 rounded-xl bg-white border border-rice-subtle text-xs font-medium focus:outline-none focus:border-moss">
+                      <option value="" ${!p.vigor ? 'selected' : ''}>Sem nota</option>
+                      ${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${p.vigor === v ? 'selected' : ''}>${'★'.repeat(v)}${'☆'.repeat(5 - v)} (${v}/5)</option>`).join('')}
+                    </select>
+                  </div>
+                  <button onclick="submitParecer('${req.id}')" class="w-full py-2.5 rounded-xl bg-moss text-white text-xs font-semibold hover:bg-moss-light transition">
+                    ${req.parecer ? 'Atualizar parecer' : 'Publicar parecer e concluir'}
+                  </button>
+                  <div class="flex gap-2">
+                    <input id="master-comment-${req.id}" type="text" placeholder="Comentar como mestre..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-rice-subtle text-xs focus:outline-none focus:border-moss" />
+                    <button onclick="submitMasterComment('${req.id}')" class="px-3 py-2 rounded-xl bg-terra text-white text-xs font-semibold hover:bg-terra-dark transition">Enviar</button>
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Comentário do aluno -->
+              <div class="flex gap-2">
+                <input id="student-comment-${req.id}" type="text" placeholder="Comentar como aluno..." class="flex-1 px-3 py-2 rounded-xl bg-rice border border-rice-subtle text-xs focus:outline-none focus:border-moss" />
+                <button onclick="submitStudentComment('${req.id}')" class="px-3 py-2 rounded-xl bg-moss text-white text-xs font-semibold hover:bg-moss-light transition">Enviar</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderMasterInbox() {
+      const order = { aguardando: 0, em_analise: 1, respondida: 2 };
+      const all = (state.masterRequests || []).slice().sort((a, b) => (order[a.status] - order[b.status]) || (b.createdAt > a.createdAt ? 1 : -1));
+      const pending = all.filter(r => r.status !== 'respondida').length;
+      return `
+        <div class="rounded-2xl bg-terra-light/50 border border-terra/25 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-terra-dark">📥 Caixa de entrada do Mestre</p>
+            <span class="px-2 py-0.5 rounded-full bg-terra text-white text-[10px] font-bold">${pending} pendente${pending === 1 ? '' : 's'}</span>
+          </div>
+          ${all.length === 0 ? '<p class="text-[11px] text-stone-500">Nenhuma solicitação ainda.</p>' : all.map(r => {
+            const plant = state.bonsais.find(b => b.id === r.bonsaiId);
+            const meta = masterStatusMeta(r.status);
+            return `
+              <button onclick="openMasterInboxItem('${r.bonsaiId}', '${r.id}')" class="w-full bg-white rounded-xl border border-rice-subtle px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:border-terra/50 transition">
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-moss-dark truncate">${plant ? plant.icon + ' ' + escMaster(plant.name) : 'Planta removida'} • ${escMaster(r.focus)}</p>
+                  <p class="text-[10px] text-stone-400">${formatDateBR(r.createdAt)}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${meta.cls}">${meta.label}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderMasterSection(selected) {
+      const reqs = masterRequestsFor(selected.id);
+      return `
+        <div class="bg-white rounded-3xl p-4 border border-rice-subtle shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-terra-light text-terra-dark flex items-center justify-center text-sm">🎓</span>
+              <div>
+                <h3 class="text-sm font-bold text-moss-dark">Análise do Mestre</h3>
+                <p class="text-[10px] text-stone-500">Solicite dicas e instruções do seu mestre para ${escMaster(selected.name)}</p>
+              </div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-rice-subtle text-stone-600 font-semibold">Simulação</span>
+          </div>
+
+          ${masterUnlocked ? `
+            <div class="flex items-center justify-between rounded-xl bg-moss-soft/70 border border-moss/25 px-3 py-2">
+              <span class="text-[11px] font-bold text-moss">🎓 Modo Mestre ativo</span>
+              <button onclick="lockMaster()" class="text-[11px] font-semibold text-terra-dark underline underline-offset-2">Sair do modo Mestre</button>
+            </div>
+            ${renderMasterInbox()}
+          ` : `
+            <div class="rounded-xl bg-rice border border-rice-subtle px-3 py-2.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-stone-600">🌱 Modo Aluno</span>
+                <span class="text-[10px] text-stone-400">Área do mestre restrita 🔒</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="master-code-input" type="password" placeholder="Código de acesso do mestre" class="flex-1 px-3 py-2 rounded-xl bg-white border ${masterCodeError ? 'border-red-400' : 'border-rice-subtle'} text-xs focus:outline-none focus:border-moss" />
+                <button onclick="tryUnlockMaster()" class="px-3 py-2 rounded-xl bg-moss-dark text-white text-xs font-semibold hover:bg-moss transition">Entrar</button>
+              </div>
+              ${masterCodeError ? '<p class="text-[10px] text-red-600 font-medium">Código incorreto. Tente novamente.</p>' : ''}
+              <p class="text-[10px] text-stone-400">Simulação: código de demonstração <span class="font-bold text-stone-500">${MASTER_DEMO_CODE}</span></p>
+            </div>
+          `}
+
+          <!-- Solicitar análise (aluno) -->
+          ${masterFormOpen ? `
+            <form onsubmit="submitMasterRequest(event)" class="rounded-2xl bg-rice border border-rice-subtle p-3 space-y-2.5">
+              <div>
+                <label class="block text-[10px] font-medium text-stone-500 mb-1">Foco da análise</label>
+                <select id="master-focus" class="w-full px-3 py-2 rounded-xl bg-white border border-rice-subtle text-xs font-medium focus:outline-none focus:border-moss">
+                  ${MASTER_FOCUS_OPTIONS.map(f => `<option value="${f}">${f}</option>`).join('')}
+                </select>
+              </div>
+              <textarea id="master-question" rows="3" required placeholder="Descreva sua dúvida ou o que quer que o mestre avalie nesta planta..." class="w-full px-3 py-2 rounded-xl bg-white border border-rice-subtle text-xs focus:outline-none focus:border-moss resize-none"></textarea>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="toggleMasterForm()" class="py-2.5 rounded-xl bg-white border border-rice-subtle text-stone-600 text-xs font-semibold transition">Cancelar</button>
+                <button type="submit" class="py-2.5 rounded-xl bg-terra text-white text-xs font-semibold hover:bg-terra-dark transition">Enviar solicitação</button>
+              </div>
+            </form>
+          ` : `
+            <button onclick="toggleMasterForm()" class="w-full py-2.5 rounded-xl bg-terra text-white text-xs font-semibold hover:bg-terra-dark transition">
+              🎓 Solicitar análise do mestre
+            </button>
+          `}
+
+          <!-- Solicitações desta planta -->
+          ${reqs.length === 0 ? `
+            <p class="text-[11px] text-stone-500 text-center py-1">Nenhuma solicitação para esta planta ainda.</p>
+          ` : `<div class="space-y-2.5">${reqs.map(renderMasterRequestCard).join('')}</div>`}
+
+          <p class="text-[9px] text-stone-400 text-center pt-1">Simulação — na versão completa, contas reais de aluno e mestre com login.</p>
+        </div>
+      `;
+    }
+
+    function toggleMasterForm() {
+      masterFormOpen = !masterFormOpen;
+      renderApp();
+    }
+
+    function toggleMasterRequest(id) {
+      openMasterRequestId = openMasterRequestId === id ? null : id;
+      renderApp();
+    }
+
+    function submitMasterRequest(e) {
+      e.preventDefault();
+      const selected = state.bonsais.find(b => b.id === state.selectedBonsaiId) || state.bonsais[0];
+      const focus = document.getElementById('master-focus').value;
+      const question = document.getElementById('master-question').value.trim();
+      if (!question) return;
+      const req = {
+        id: 'mr' + Date.now(),
+        bonsaiId: selected.id,
+        focus,
+        status: 'aguardando',
+        createdAt: masterToday(),
+        messages: [{ role: 'aluno', text: question, date: masterToday() }],
+        parecer: null
+      };
+      state.masterRequests.unshift(req);
+      masterFormOpen = false;
+      openMasterRequestId = req.id;
+      saveState();
+      showToast('Solicitação enviada ao mestre!', '🎓');
+      renderApp();
+    }
+
+    function submitStudentComment(id) {
+      const input = document.getElementById('student-comment-' + id);
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+      const req = state.masterRequests.find(r => r.id === id);
+      if (!req) return;
+      req.messages.push({ role: 'aluno', text, date: masterToday() });
+      saveState();
+      renderApp();
+    }
+
+    function tryUnlockMaster() {
+      const input = document.getElementById('master-code-input');
+      const code = input ? input.value.trim() : '';
+      if (code === MASTER_DEMO_CODE) {
+        masterUnlocked = true;
+        masterCodeError = false;
+        showToast('Modo Mestre ativo (simulação).', '🎓');
+      } else {
+        masterCodeError = true;
+      }
+      renderApp();
+    }
+
+    function lockMaster() {
+      masterUnlocked = false;
+      masterCodeError = false;
+      showToast('Você voltou ao modo Aluno.', '🌱');
+      renderApp();
+    }
+
+    function openMasterInboxItem(bonsaiId, requestId) {
+      state.selectedBonsaiId = bonsaiId;
+      openMasterRequestId = requestId;
+      saveState();
+      renderApp();
+    }
+
+    function masterSetStatus(id, status) {
+      if (!masterUnlocked) { showToast('Acesso restrito: entre no modo Mestre.', '🔒'); return; }
+      const req = state.masterRequests.find(r => r.id === id);
+      if (!req) return;
+      req.status = status;
+      saveState();
+      renderApp();
+    }
+
+    function submitMasterComment(id) {
+      if (!masterUnlocked) { showToast('Acesso restrito: apenas o mestre pode comentar aqui.', '🔒'); return; }
+      const input = document.getElementById('master-comment-' + id);
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+      const req = state.masterRequests.find(r => r.id === id);
+      if (!req) return;
+      req.messages.push({ role: 'mestre', text, date: masterToday() });
+      if (req.status === 'aguardando') req.status = 'em_analise';
+      saveState();
+      renderApp();
+    }
+
+    function submitParecer(id) {
+      if (!masterUnlocked) { showToast('Acesso restrito: apenas o mestre pode escrever o parecer.', '🔒'); return; }
+      const req = state.masterRequests.find(r => r.id === id);
+      if (!req) return;
+      const text = document.getElementById('parecer-text-' + id).value.trim();
+      if (!text) { showToast('Escreva o texto da análise antes de publicar.', '✍️'); return; }
+      const recsRaw = document.getElementById('parecer-recs-' + id).value;
+      const recommendations = recsRaw.split('\n').map(s => s.trim()).filter(Boolean);
+      const vigorRaw = document.getElementById('parecer-vigor-' + id).value;
+      req.parecer = {
+        text,
+        recommendations,
+        vigor: vigorRaw ? parseInt(vigorRaw, 10) : null,
+        date: masterToday()
+      };
+      req.status = 'respondida';
+      saveState();
+      showToast('Parecer publicado!', '🎓');
       renderApp();
     }
 
