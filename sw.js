@@ -4,7 +4,7 @@
    - manifest e ícone: cache-first
    - Outros domínios (CDN Tailwind, Wikimedia, fontes): não intercepta, deixa passar
 */
-const CACHE_NAME = 'kokedo-v1';
+const CACHE_NAME = 'kokedo-v2';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
