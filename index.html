@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kokedō — Cultivo Técnico & Diário de Bonsai</title>
+  <!-- PWA: instalável e offline -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#142921" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAGV0lEQVR4nO2dva7VRhSFNxF1mkip01KkpkEJdRo6KnoeI8+RV6DjDSCi4QloqSOlyROkGMnyPfbY4/H8rLX3+qp7AfmMZ3+zZmzPMc9+/eM3E2KPH2Y3QOAiOUQWySGySA6RRXKILM87Hfe/f/7tdGSx5ceff+px2JZySIhZrHu+oSht5JAWOKRaNFHkrhzSApMmitTLIS3wualI5dWKzCCiulg1csgMOupKdm1akRa8VEwxF5JDZjjgUhFL5ZAZbigvpW6fiyxFcig2nFFY0HM5ZIZLSsp6IofMcMxpcbXmEFmO5FBsuOe4xEoOkSUrh2IjCAeFVnKILPtyKDZCkSu3kuMJ3z59md0EIHptMOZi7cTy84vXryY1B4W4cpyGhCx5tv0itfsFR93c4V6R7VaPcGuO6lVFwOVIoGnlfnXTEdxHyEIIOdoO+jiKOJej31wQQRHPa44BqwTfCxGfyTGyZo4jxGFyTBnNLiPEmxwTi+TPDz/TCkJtnE0xTpIDwYwFqMbcwUNyNCnGy7dv1r9+/fDxztG+ffriID+45UAeow6mGOJpBdmMBYpG5qBMDq4e540QvuTgMmOBsdlkcjB28QJd48nkECNhkoNu5G3hOgUaObi69QCiEyG4WiHqzUJYrl/Qk8OfGQv4p4YuRzkP978ngtOSm0DLUT62Uj1evn0ztzBLAwqbAR4euHJcNSP36zDqmoHsB8GC9JT0BHVdjPTzzSer5Ww9GPbRXQFNjorxtK3HgFlm9yOumgEbHojJUd1Z2wixbimyq131p2Du/4BLjvvD6OuHj7spcvOwx0fb/dBLAOYHVnI07KBOC5Guywu0/IBLjrY0XIg0WV5wASRHp1xtMsv0mEd2gZpcsKaVflTPMtHSYg1KcowZMZdmmVnzCE54oLzZZ3CPVCw7RgbGlGXp9s0+UaaVB3bviBz/44BAJMfcID1QZKIW48ND7wTbIWdA2MBYkBxmex7IDJMc4gDJIbJIDpFFcogslHIw7uBlbDPrTbDBGwHvwKhFglWOBLgivFokKOV4uPkNqEjbl0jNglKOxK4iNrUSzp7vE8uRmP69hPWHbhtGDb0ciaUS4+caHzPILk7kWBi5HHGsRQJCjhevX7V9at9bkd5agOxBh5CjEz0UcZ8WazzLkWilSCgtEihyNJ9ZHqi+7h1/GQIypxiOHGO4dN3r8ur0EhB7SBcw96C733ee0O7zJ5zuQY8WFQ+EliOxq0hwLRJY+zlw1mJTQDt9LDkEFHByoI2eYQCeOJwcAgdEOQDHUG8wTxlRDkPtrE7AniyoHAbcZW1BPk1cOQy745oAfoLQcoi5oMsBPrbugH9q6HIYQydWQHFSBHKIWXDIQTHOymE5HQ45jKdDTyE6ERo5jKpbc3CdApMcxta5D9A1nkwOI+ziBGOz+eQwwo6ma3CCUg6j6m6ipj7AKocYALEcFCOSopE5uHefp67H+T8o1lBrkSBOjgXAMgA2qQIPchhYMaAacwcnchhMSUCa0QQ/chhAYaY3oC2u5LCp5XFmhvmTQzTEoRxTRrC/2DD2+xw5Rt7/cKlFwmFyLAwom2MzzLcc1rl4vs0w93JYtxK6N8MiyGEdChnBDAsihzUtZxAzLI4c1qioccywUHLY7dKGMsO83uc4oO4WSDQtErGSY+FSsWOaYWhvMB5MSX7EMWP7BuOgyZE4LXwcM3YJLYetyv/3n+9yfxWW6HLYUz8WRWSGBV9zLPz1+y/bP3z/+fvodkxFaw5xAcmh2MgiOUSW6HIoNg6ILoc4ILQcio1jQsshjpEcT1BsrIkrx+6cItbElUOcElQOLUVLCCqHKCGiHIqNQiLKIQoJJ4dio5xwcohywn01YQmJJUIUGzniJsf7z9+lxTFx5UjIjwN25NjuJRTu2S169OQQB0gOkUVyiCz7cmjZEYpcuZUcIktWDoVHEA4KreQQWY7kUHi457jENM9WnG35pLgzezKtKDwcc1rc8zWH/HBJSVmLFqTywxmFBdXVisiy82afHAHf+OOS8nngQnJocnHApSJeu5RNh1aEMFIxtmvWHIoQOupKVrkglR9EVBer/g6pphh8bo7hu7fPpQgmTaK9zbMVKYJDwxm/5YO3dbMkykg6LQF7PZXVitUBun0uskgOkUVyiCySQ2SRHCLL/5Y9ePoiUuKgAAAAAElFTkSuQmCC" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kokedō" />
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Fontes Inter e Playfair Display (editorial serifada para desafios) -->
@@ -184,12 +193,13 @@
         <span class="text-[10px] font-semibold">Coleção</span>
       </button>
 
-      <button data-tab="diario" class="nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all text-stone-400">
+      <button data-tab="diario" class="nav-btn relative flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all text-stone-400">
+        <span id="diario-badge" class="hidden absolute -top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-terra text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
           <circle cx="12" cy="13" r="3"/>
         </svg>
-        <span class="text-[10px] font-medium">Diário & IA</span>
+        <span class="nav-label text-[10px] font-medium">Diário & IA</span>
       </button>
 
       <button data-tab="aulas" class="nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl transition-all text-stone-400">
@@ -235,11 +245,18 @@
         <form id="form-add-bonsai" class="space-y-3.5">
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">Nome comum / Apelido</label>
-            <input type="text" id="new-name" required placeholder="Ex: Junípero Shimpaku" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss" />
+            <input type="text" id="new-name" required oninput="suggestSpeciesForNewBonsai()" placeholder="Ex: Junípero Shimpaku" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss" />
           </div>
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">Espécie científica</label>
-            <input type="text" id="new-species" required placeholder="Ex: Juniperus chinensis" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss" />
+            <input type="text" id="new-species" required oninput="suggestSpeciesForNewBonsai()" placeholder="Ex: Juniperus chinensis" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Espécie do guia (lembretes mensais)</label>
+            <select id="new-species-id" onchange="onNewSpeciesSelectChange()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss">
+              <option value="">Não definida</option>
+            </select>
+            <p id="new-species-hint" class="hidden text-[11px] text-moss mt-1"></p>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
@@ -261,6 +278,55 @@
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-moss text-white text-sm font-semibold shadow-sm hover:bg-moss-light transition mt-2">
             Salvar na Coleção
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Editar Bonsai -->
+    <div id="modal-edit-bonsai" class="hidden fixed sm:absolute inset-0 bg-black/45 backdrop-blur-[2px] z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-rice w-full sm:rounded-3xl rounded-t-3xl p-5 shadow-2xl max-h-[90%] overflow-y-auto animate-fade">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold text-moss-dark">Editar Bonsai</h3>
+          <button onclick="closeModal('modal-edit-bonsai')" class="w-8 h-8 rounded-full bg-rice-subtle flex items-center justify-center text-stone-600 font-bold">✕</button>
+        </div>
+        <form id="form-edit-bonsai" onsubmit="saveEditBonsai(event)" class="space-y-3.5">
+          <input type="hidden" id="edit-id" />
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Nome comum / Apelido</label>
+            <input type="text" id="edit-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Espécie científica</label>
+            <input type="text" id="edit-species" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Espécie do guia (lembretes mensais)</label>
+            <select id="edit-species-id" class="w-full px-3 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss">
+              <option value="">Não definida</option>
+            </select>
+            <p id="edit-species-hint" class="hidden text-[11px] text-moss mt-1"></p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Tipo</label>
+              <select id="edit-type" class="w-full px-3 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss">
+                <option value="Conífera">Conífera</option>
+                <option value="Caducifólia">Caducifólia</option>
+                <option value="Tropical">Tropical</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Estágio</label>
+              <select id="edit-stage" class="w-full px-3 py-2.5 rounded-xl bg-white border border-rice-subtle text-sm focus:outline-none focus:border-moss">
+                <option value="Pré-bonsai">Pré-bonsai</option>
+                <option value="Estruturação">Estruturação</option>
+                <option value="Refinamento">Refinamento</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-moss text-white text-sm font-semibold shadow-sm hover:bg-moss-light transition mt-2">
+            Salvar alterações
           </button>
         </form>
       </div>
@@ -305,6 +371,7 @@
           id: 'b1',
           name: 'Pinheiro Negro',
           species: 'Pinus thunbergii',
+          speciesId: 'pinheiro-negro',
           type: 'Conífera',
           stage: 'Refinamento',
           health: 92,
@@ -318,6 +385,7 @@
           id: 'b2',
           name: 'Jabuticabeira',
           species: 'Plinia cauliflora',
+          speciesId: 'jabuticaba',
           type: 'Tropical',
           stage: 'Estruturação',
           health: 84,
@@ -331,6 +399,7 @@
           id: 'b3',
           name: 'Acer Palmatum',
           species: 'Acer palmatum',
+          speciesId: 'acer-palmatum',
           type: 'Caducifólia',
           stage: 'Pré-bonsai',
           health: 78,
@@ -431,6 +500,7 @@
         dailyBonusDate: null
       },
       completedLessonIds: [],
+      careDone: {}, // lembretes: 'plantId:AAAA-MM:Tarefa' -> true
       lessons: [
         {
           id: 'l1',
@@ -1691,6 +1761,14 @@
       return merged;
     }
 
+    function normalizeBonsais(savedBonsais) {
+      const list = Array.isArray(savedBonsais) ? savedBonsais : JSON.parse(JSON.stringify(DEFAULT_STATE.bonsais));
+      return list.map(b => ({
+        ...b,
+        speciesId: (b && typeof b.speciesId === 'string' && b.speciesId) ? b.speciesId : null
+      }));
+    }
+
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -1703,6 +1781,8 @@
             quizStats: { ...DEFAULT_STATE.quizStats, ...(parsed.quizStats || {}) },
             speciesFilters: { ...DEFAULT_STATE.speciesFilters, ...(parsed.speciesFilters || {}) },
             completedLessonIds: Array.isArray(parsed.completedLessonIds) ? parsed.completedLessonIds : [],
+            careDone: (parsed.careDone && typeof parsed.careDone === 'object' && !Array.isArray(parsed.careDone)) ? parsed.careDone : {},
+            bonsais: normalizeBonsais(parsed.bonsais),
             masterRequests: Array.isArray(parsed.masterRequests) ? parsed.masterRequests : JSON.parse(JSON.stringify(DEFAULT_STATE.masterRequests)),
             lessons: mergeLessons(parsed.lessons)
           };
@@ -1778,10 +1858,11 @@
         btn.classList.toggle('text-moss', isActive);
         btn.classList.toggle('bg-moss-soft/70', isActive);
         btn.classList.toggle('text-stone-400', !isActive);
-        const label = btn.querySelector('span');
+        const label = btn.querySelector('.nav-label') || btn.querySelector('span');
         label.classList.toggle('font-semibold', isActive);
         label.classList.toggle('font-medium', !isActive);
       });
+      updateCareBadge();
     }
 
     function renderApp() {
@@ -1793,6 +1874,488 @@
       else if (state.activeTab === 'calendario') renderCalendario(container);
       else if (state.activeTab === 'especies') renderEspecies(container);
       else if (state.activeTab === 'rega') renderRega(container);
+    }
+
+    /* ===========================
+       3.1 PACOTE PRÁTICO: LEMBRETES, BACKUP E PWA
+       =========================== */
+    const CARE_MONTH_KEYS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const CARE_MONTH_NAMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+    function careMonthInfo(offset) {
+      const now = new Date();
+      const base = new Date(now.getFullYear(), now.getMonth() + (offset || 0), 1);
+      const idx = base.getMonth();
+      return {
+        idx,
+        key: CARE_MONTH_KEYS[idx],
+        ym: `${base.getFullYear()}-${String(idx + 1).padStart(2, '0')}`,
+        label: `${CARE_MONTH_NAMES[idx]} de ${base.getFullYear()}`
+      };
+    }
+
+    function getSpeciesById(id) {
+      if (!id) return null;
+      return SPECIES.find(sp => sp.id === id) || null;
+    }
+
+    function normalizeText(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    // Sugestão automática de espécie do guia a partir do nome/científico (não força: o usuário pode trocar)
+    function suggestSpeciesId(name, scientific) {
+      const n = normalizeText(name);
+      const s = normalizeText(scientific);
+      if (!n && !s) return null;
+      const aliases = [
+        ['pinheiro negro', 'pinheiro-negro'], ['pinus thunbergii', 'pinheiro-negro'],
+        ['pinheiro vermelho', 'pinheiro-vermelho'], ['pinus densiflora', 'pinheiro-vermelho'],
+        ['pinheiro branco', 'pinheiro-branco'], ['pinus parviflora', 'pinheiro-branco'],
+        ['jabuticab', 'jabuticaba'], ['plinia', 'jabuticaba'],
+        ['shimpaku', 'shimpaku'], ['procumbens', 'procumbens'],
+        ['acer palmatum', 'acer-palmatum'], ['acer tridente', 'acer-tridente'], ['buergerianum', 'acer-tridente'],
+        ['ulmeiro', 'ulmeiro'], ['ulmus', 'ulmeiro']
+      ];
+      for (const [needle, id] of aliases) {
+        if (n.includes(needle) || s.includes(needle)) return id;
+      }
+      for (const sp of SPECIES) {
+        const spn = normalizeText(sp.name.replace(/\(.*?\)/g, ''));
+        if (spn && (n.includes(spn) || (n.length >= 4 && spn.includes(n)))) return sp.id;
+      }
+      for (const sp of SPECIES) {
+        const two = normalizeText(sp.scientific).split(' ').slice(0, 2).join(' ');
+        if (s && two && s.includes(two)) return sp.id;
+      }
+      const wordCounts = {};
+      SPECIES.forEach(sp => {
+        normalizeText(sp.name).replace(/[^a-z0-9 ]/g, ' ').split(' ').forEach(w => {
+          if (w.length >= 6) wordCounts[w] = (wordCounts[w] || 0) + 1;
+        });
+      });
+      for (const sp of SPECIES) {
+        const words = normalizeText(sp.name).replace(/[^a-z0-9 ]/g, ' ').split(' ');
+        for (const w of words) {
+          if (w.length >= 6 && wordCounts[w] === 1 && n.includes(w)) return sp.id;
+        }
+      }
+      return null;
+    }
+
+    function populateSpeciesSelect(selectEl, selectedId) {
+      if (!selectEl) return;
+      selectEl.innerHTML = '<option value="">Não definida</option>' +
+        SPECIES.map(sp => `<option value="${sp.id}">${sp.name}</option>`).join('');
+      selectEl.value = selectedId || '';
+      if (selectEl.value !== (selectedId || '')) selectEl.value = '';
+    }
+
+    function openAddBonsai() {
+      const sel = document.getElementById('new-species-id');
+      populateSpeciesSelect(sel, '');
+      if (sel) delete sel.dataset.manual;
+      const hint = document.getElementById('new-species-hint');
+      if (hint) hint.classList.add('hidden');
+      openModal('modal-add-bonsai');
+    }
+
+    function onNewSpeciesSelectChange() {
+      const sel = document.getElementById('new-species-id');
+      if (sel) sel.dataset.manual = '1';
+      const hint = document.getElementById('new-species-hint');
+      if (hint) hint.classList.add('hidden');
+    }
+
+    function suggestSpeciesForNewBonsai() {
+      const sel = document.getElementById('new-species-id');
+      if (!sel || sel.dataset.manual === '1') return;
+      const nameEl = document.getElementById('new-name');
+      const sciEl = document.getElementById('new-species');
+      const sug = suggestSpeciesId(nameEl ? nameEl.value : '', sciEl ? sciEl.value : '');
+      const hint = document.getElementById('new-species-hint');
+      if (sug) {
+        sel.value = sug;
+        if (hint) {
+          hint.textContent = `Sugestão automática: ${getSpeciesById(sug).name} — você pode trocar.`;
+          hint.classList.remove('hidden');
+        }
+      } else {
+        sel.value = '';
+        if (hint) hint.classList.add('hidden');
+      }
+    }
+
+    function openEditBonsai(id) {
+      const plant = (state.bonsais || []).find(b => b.id === id);
+      if (!plant) return;
+      document.getElementById('edit-id').value = plant.id;
+      document.getElementById('edit-name').value = plant.name || '';
+      document.getElementById('edit-species').value = plant.species || '';
+      document.getElementById('edit-type').value = plant.type || 'Conífera';
+      document.getElementById('edit-stage').value = plant.stage || 'Pré-bonsai';
+      const suggested = plant.speciesId || suggestSpeciesId(plant.name, plant.species) || '';
+      populateSpeciesSelect(document.getElementById('edit-species-id'), suggested);
+      const hint = document.getElementById('edit-species-hint');
+      if (hint) {
+        if (!plant.speciesId && suggested) {
+          hint.textContent = `Sugestão automática pelo nome: ${getSpeciesById(suggested).name}. Confira e troque se precisar.`;
+          hint.classList.remove('hidden');
+        } else {
+          hint.classList.add('hidden');
+        }
+      }
+      openModal('modal-edit-bonsai');
+    }
+
+    function saveEditBonsai(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-id').value;
+      const plant = (state.bonsais || []).find(b => b.id === id);
+      if (!plant) return;
+      plant.name = document.getElementById('edit-name').value.trim() || plant.name;
+      plant.species = document.getElementById('edit-species').value.trim() || plant.species;
+      plant.type = document.getElementById('edit-type').value;
+      plant.stage = document.getElementById('edit-stage').value;
+      const selVal = document.getElementById('edit-species-id').value;
+      plant.speciesId = selVal ? selVal : null;
+      saveState();
+      closeModal('modal-edit-bonsai');
+      showToast(`${plant.name} atualizado!`);
+      renderApp();
+    }
+
+    function goToColecao() {
+      state.activeTab = 'colecao';
+      saveState();
+      renderApp();
+    }
+
+    /* ----- Lembretes por espécie ----- */
+    function careKey(plantId, ym, task) {
+      return `${plantId}:${ym}:${task}`;
+    }
+
+    function getCareData() {
+      const cur = careMonthInfo(0);
+      const nxt = careMonthInfo(1);
+      const linked = [];
+      (state.bonsais || []).forEach(p => {
+        const sp = p.speciesId ? getSpeciesById(p.speciesId) : null;
+        if (!sp) return;
+        const tasks = (sp.calendar && sp.calendar[cur.key]) || [];
+        linked.push({
+          plant: p,
+          species: sp,
+          tasks: tasks.map(t => ({
+            task: t,
+            key: careKey(p.id, cur.ym, t),
+            done: !!(state.careDone && state.careDone[careKey(p.id, cur.ym, t)])
+          })),
+          nextTasks: (sp.calendar && sp.calendar[nxt.key]) || []
+        });
+      });
+      const total = linked.reduce((acc, l) => acc + l.tasks.length, 0);
+      const done = linked.reduce((acc, l) => acc + l.tasks.filter(t => t.done).length, 0);
+      return { cur, nxt, linked, total, done, pending: total - done };
+    }
+
+    function toggleCareDone(plantId, task) {
+      const cur = careMonthInfo(0);
+      const key = careKey(plantId, cur.ym, task);
+      if (!state.careDone || typeof state.careDone !== 'object') state.careDone = {};
+      if (state.careDone[key]) delete state.careDone[key];
+      else state.careDone[key] = true;
+      saveState();
+      renderApp();
+    }
+
+    function updateCareBadge() {
+      const el = document.getElementById('diario-badge');
+      if (!el) return;
+      let pending = 0;
+      try { pending = getCareData().pending; } catch (e) { pending = 0; }
+      if (pending > 0) {
+        el.textContent = pending > 99 ? '99+' : String(pending);
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function jsArg(s) {
+      return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function renderCareCard() {
+      const data = getCareData();
+      const unlinkedCount = (state.bonsais || []).filter(b => !b.speciesId || !getSpeciesById(b.speciesId)).length;
+
+      if (data.linked.length === 0) {
+        return `
+          <div class="bg-white rounded-3xl p-4 border border-rice-subtle shadow-sm">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-7 h-7 rounded-lg bg-moss-soft text-moss flex items-center justify-center text-sm">🌿</span>
+              <h3 class="text-sm font-bold text-moss-dark">Cuidados deste mês</h3>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">Vincule suas plantas às espécies do guia para ver os cuidados do mês. Na Coleção, toque em <strong>Editar</strong> numa planta e escolha a <strong>Espécie do guia</strong>.</p>
+            <button onclick="goToColecao()" class="mt-3 w-full py-2.5 rounded-xl bg-moss text-white text-xs font-semibold hover:bg-moss-light transition">Ir para a Coleção e vincular</button>
+          </div>
+        `;
+      }
+
+      const plantsHtml = data.linked.map(l => `
+        <div class="pt-3 mt-3 border-t border-rice-subtle first:pt-0 first:mt-0 first:border-t-0">
+          <p class="text-xs font-bold text-moss-dark">${l.plant.icon || '🪴'} ${l.plant.name} <span class="font-medium text-stone-400">· ${l.species.name}</span></p>
+          ${l.tasks.length === 0 ? '<p class="text-[11px] text-stone-500 mt-1.5">Sem tarefas previstas neste mês.</p>' : `
+            <div class="mt-2 space-y-1.5">
+              ${l.tasks.map(t => `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-rice border ${t.done ? 'border-moss/40 bg-moss-soft/40' : 'border-rice-subtle'} cursor-pointer transition">
+                  <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCareDone('${jsArg(l.plant.id)}', '${jsArg(t.task)}')" class="w-4 h-4 accent-[#2D4A3E] shrink-0" />
+                  <span class="text-xs font-medium ${t.done ? 'text-stone-400 line-through' : 'text-moss-dark'}">${t.task}</span>
+                  ${t.done ? '<span class="ml-auto text-[10px] font-semibold text-moss">feito ✓</span>' : ''}
+                </label>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `).join('');
+
+      const nextHtml = data.linked.some(l => l.nextTasks.length > 0) ? `
+        <div class="mt-4 p-3 rounded-2xl bg-rice border border-rice-subtle">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 mb-1.5">Próximo mês · ${data.nxt.label}</p>
+          ${data.linked.filter(l => l.nextTasks.length > 0).map(l => `
+            <p class="text-[11px] text-stone-600 leading-relaxed"><strong class="text-moss-dark">${l.plant.name}:</strong> ${l.nextTasks.join(', ')}</p>
+          `).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <div class="bg-white rounded-3xl p-4 border border-rice-subtle shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-moss-soft text-moss flex items-center justify-center text-sm">🌿</span>
+              <div>
+                <h3 class="text-sm font-bold text-moss-dark leading-tight">Cuidados deste mês</h3>
+                <p class="text-[10px] text-stone-500 capitalize">${data.cur.label} · ${data.done} de ${data.total} tarefas feitas</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${data.pending > 0 ? 'bg-terra-light text-terra-dark' : 'bg-moss-soft text-moss'}">
+              ${data.pending > 0 ? `${data.pending} pendente${data.pending === 1 ? '' : 's'}` : 'Tudo feito ✓'}
+            </span>
+          </div>
+          <div class="mt-1">${plantsHtml}</div>
+          ${nextHtml}
+          ${unlinkedCount > 0 ? `<p class="text-[11px] text-stone-500 mt-3">${unlinkedCount} planta${unlinkedCount === 1 ? '' : 's'} sem espécie do guia. <button onclick="goToColecao()" class="font-semibold text-moss underline underline-offset-2">Vincular na Coleção</button></p>` : ''}
+        </div>
+      `;
+    }
+
+    /* ----- Backup de dados ----- */
+    function buildBackup() {
+      const payload = {
+        app: 'kokedo',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        state: JSON.parse(JSON.stringify(state))
+      };
+      const now = new Date();
+      const ymd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      return { filename: `kokedo-backup-${ymd}.json`, json: JSON.stringify(payload, null, 2), payload };
+    }
+
+    function exportBackup() {
+      const backup = buildBackup();
+      const blob = new Blob([backup.json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = backup.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setBackupFeedback(`Backup exportado: ${backup.filename}`, false);
+      showToast('Backup exportado!');
+    }
+
+    function validateBackupPayload(parsed) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return { ok: false, error: 'O arquivo não contém um objeto JSON válido.' };
+      }
+      let candidate = null;
+      if ('app' in parsed) {
+        if (parsed.app !== 'kokedo') {
+          return { ok: false, error: 'Este backup é de outro aplicativo (campo "app" diferente de "kokedo").' };
+        }
+        candidate = parsed.state;
+      } else if (parsed.state && typeof parsed.state === 'object') {
+        candidate = parsed.state;
+      } else {
+        candidate = parsed;
+      }
+      if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+        return { ok: false, error: 'O backup não contém um estado ("state") válido.' };
+      }
+      const known = ['lessons', 'bonsais', 'plants', 'quizStats', 'diaryEntries', 'masterRequests', 'completedLessonIds', 'careDone'];
+      if (!known.some(k => k in candidate)) {
+        return { ok: false, error: 'O arquivo não parece um backup do Kokedō (nenhum campo conhecido encontrado).' };
+      }
+      if (Array.isArray(candidate.plants) && !Array.isArray(candidate.bonsais)) {
+        candidate = { ...candidate, bonsais: candidate.plants };
+      }
+      return { ok: true, state: candidate };
+    }
+
+    function setBackupFeedback(msg, isError) {
+      const el = document.getElementById('backup-feedback');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError
+        ? 'text-[11px] leading-relaxed mt-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700'
+        : 'text-[11px] leading-relaxed mt-3 p-2.5 rounded-xl bg-moss-soft/60 border border-moss/20 text-moss-dark';
+    }
+
+    function applyImportedBackupText(text) {
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch (e) {
+        setBackupFeedback('Arquivo inválido: não é um JSON válido. Nada foi alterado.', true);
+        return { ok: false, error: 'json' };
+      }
+      const validation = validateBackupPayload(parsed);
+      if (!validation.ok) {
+        setBackupFeedback(`Arquivo inválido: ${validation.error} Nada foi alterado.`, true);
+        return validation;
+      }
+      if (!confirm('Importar este backup substituirá todos os dados atuais do Kokedō neste aparelho. Continuar?')) {
+        setBackupFeedback('Importação cancelada. Seus dados atuais foram mantidos.', false);
+        return { ok: false, cancelled: true };
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(validation.state));
+      } catch (e) {
+        setBackupFeedback('Não foi possível salvar o backup importado neste aparelho. Nada foi alterado.', true);
+        return { ok: false, error: 'storage' };
+      }
+      state = loadState();
+      pendingAIAnalysis = null;
+      uploadedPhotoPreview = null;
+      renderApp();
+      setBackupFeedback('Backup importado com sucesso! Seus dados foram restaurados.', false);
+      showToast('Backup importado!');
+      return { ok: true };
+    }
+
+    function handleImportFile(event) {
+      const input = event.target;
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        applyImportedBackupText(String(e.target.result || ''));
+        input.value = '';
+      };
+      reader.onerror = () => {
+        setBackupFeedback('Não foi possível ler o arquivo selecionado. Nada foi alterado.', true);
+        input.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function deleteAllData() {
+      if (!confirm('Apagar todos os dados do Kokedō neste aparelho?')) return;
+      if (!confirm('Tem certeza? Esta ação é irreversível: coleção, diário, progresso das aulas e lembretes serão apagados e o app voltará ao estado inicial.')) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = loadState();
+      pendingAIAnalysis = null;
+      uploadedPhotoPreview = null;
+      masterUnlocked = false;
+      renderApp();
+      showToast('Dados apagados. App reiniciado.', '🗑️');
+    }
+
+    /* ----- PWA: instalação ----- */
+    let deferredInstallPrompt = null;
+
+    function isStandaloneApp() {
+      try {
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      } catch (e) {}
+      return !!(window.navigator && window.navigator.standalone === true);
+    }
+
+    function updateInstallButtonState() {
+      const block = document.getElementById('install-block');
+      if (!block) return;
+      if (isStandaloneApp()) {
+        block.innerHTML = '<p class="text-[11px] text-moss font-medium">✓ App instalado neste aparelho.</p>';
+      }
+    }
+
+    async function handleInstallClick() {
+      if (isStandaloneApp()) {
+        updateInstallButtonState();
+        return;
+      }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (e) {}
+        deferredInstallPrompt = null;
+        updateInstallButtonState();
+        return;
+      }
+      const hint = document.getElementById('install-hint');
+      if (hint) hint.classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallButtonState();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updateInstallButtonState();
+      showToast('Kokedō instalado!');
+    });
+
+    try {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+    } catch (e) {}
+
+    function renderDataSection() {
+      const installed = isStandaloneApp();
+      return `
+        <div class="bg-white rounded-3xl p-4 border border-rice-subtle shadow-sm">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="w-7 h-7 rounded-lg bg-moss-soft text-moss flex items-center justify-center text-sm">💾</span>
+            <h3 class="text-sm font-bold text-moss-dark">Meus dados</h3>
+          </div>
+          <p class="text-[11px] text-stone-500 leading-relaxed">Seus dados ficam salvos neste aparelho. Exporte um backup para guardar ou levar para outro aparelho.</p>
+          <div class="grid grid-cols-2 gap-2.5 mt-3">
+            <button onclick="exportBackup()" class="py-2.5 px-3 rounded-xl bg-moss text-white text-xs font-semibold hover:bg-moss-light transition">Exportar backup</button>
+            <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-rice hover:bg-rice-subtle text-moss-dark text-xs font-semibold text-center transition">
+              Importar backup
+              <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" onchange="handleImportFile(event)" />
+            </label>
+          </div>
+          <p id="backup-feedback" class="hidden"></p>
+          <button onclick="deleteAllData()" class="mt-3 w-full py-2.5 rounded-xl bg-white border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-50 transition">Apagar todos os dados</button>
+          <div class="mt-4 pt-3 border-t border-rice-subtle">
+            <div id="install-block">
+              ${installed ? '<p class="text-[11px] text-moss font-medium">✓ App instalado neste aparelho.</p>' : `
+                <button onclick="handleInstallClick()" class="w-full py-2.5 rounded-xl bg-rice-cream text-moss-dark text-xs font-semibold hover:bg-rice-subtle transition">📲 Instalar app</button>
+                <p id="install-hint" class="hidden text-[11px] text-stone-600 leading-relaxed mt-2 p-2.5 rounded-xl bg-rice border border-rice-subtle">No iPhone: Compartilhar → Adicionar à Tela de Início. No Android/Chrome: menu ⋮ → Instalar app ou Adicionar à tela inicial.</p>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     /* ===========================
@@ -1820,7 +2383,7 @@
           <!-- Cabeçalho da Lista + Botão Adicionar -->
           <div class="flex items-center justify-between pt-1">
             <h3 class="text-sm font-bold text-moss-dark">Meus Bonsais</h3>
-            <button onclick="openModal('modal-add-bonsai')" class="px-3.5 py-2 rounded-full bg-terra text-white text-xs font-semibold shadow-sm hover:bg-terra-dark transition flex items-center gap-1">
+            <button onclick="openAddBonsai()" class="px-3.5 py-2 rounded-full bg-terra text-white text-xs font-semibold shadow-sm hover:bg-terra-dark transition flex items-center gap-1">
               <span>+</span> Adicionar Bonsai
             </button>
           </div>
@@ -1849,6 +2412,7 @@
                       <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
                         <span class="px-2 py-0.5 rounded-md bg-rice text-stone-600 text-[10px] font-medium">${b.type}</span>
                         <span class="px-2 py-0.5 rounded-md bg-moss-soft/80 text-moss text-[10px] font-medium">${b.stage}</span>
+                        ${b.speciesId && getSpeciesById(b.speciesId) ? `<span class="px-2 py-0.5 rounded-md bg-terra-light text-terra-dark text-[10px] font-medium">Guia: ${getSpeciesById(b.speciesId).name}</span>` : ''}
                       </div>
 
                       ${masterPendingChip(b.id)}
@@ -1864,7 +2428,10 @@
                         <span class="${b.waterDue ? 'text-terra-dark font-medium' : 'text-stone-500'}">
                           ${b.waterDue ? '💧 ' : '✓ '}${b.waterStatus}
                         </span>
-                        <span class="text-moss font-semibold">Abrir diário →</span>
+                        <span class="flex items-center gap-2 shrink-0">
+                          <button onclick="event.stopPropagation(); openEditBonsai('${b.id}')" class="px-2.5 py-1 rounded-full bg-rice hover:bg-rice-subtle text-moss-dark text-[10px] font-semibold transition">Editar</button>
+                          <span class="text-moss font-semibold">Abrir diário →</span>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -1890,12 +2457,15 @@
       const species = document.getElementById('new-species').value.trim();
       const type = document.getElementById('new-type').value;
       const stage = document.getElementById('new-stage').value;
+      const speciesIdEl = document.getElementById('new-species-id');
+      const speciesId = (speciesIdEl && speciesIdEl.value) ? speciesIdEl.value : null;
 
       const icons = { 'Conífera': '🌲', 'Caducifólia': '🍁', 'Tropical': '🌳' };
       const newBonsai = {
         id: 'b' + Date.now(),
         name,
         species,
+        speciesId,
         type,
         stage,
         health: 86,
@@ -1910,6 +2480,7 @@
       state.selectedBonsaiId = newBonsai.id;
       saveState();
       e.target.reset();
+      if (speciesIdEl) delete speciesIdEl.dataset.manual;
       closeModal('modal-add-bonsai');
       showToast(`${name} adicionado à coleção!`);
       renderApp();
@@ -1926,6 +2497,9 @@
 
       container.innerHTML = `
         <div class="animate-fade space-y-4">
+          <!-- Cuidados deste mês (lembretes por espécie) -->
+          ${renderCareCard()}
+
           <!-- Seletor da Árvore -->
           <div class="bg-white rounded-2xl p-3 border border-rice-subtle shadow-sm">
             <label class="block text-[10px] font-semibold uppercase tracking-wider text-stone-400 mb-1.5 px-1">Árvore Selecionada</label>
@@ -2040,6 +2614,9 @@
               }).join('')}
             </div>
           </div>
+
+          <!-- Meus dados: backup, importação e instalação do app -->
+          ${renderDataSection()}
         </div>
       `;
     }
